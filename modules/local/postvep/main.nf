@@ -15,6 +15,8 @@ process POSTVEP {
     path glowgenes_sgds
     path gene_list
     path extra_files_pvm 
+    path interpro2disease
+	path slim2disease
     
 
     output:
@@ -31,6 +33,8 @@ process POSTVEP {
     def glowgenes = glowgenes_ranking ? "--glowgenes ${glowgenes_ranking}" : ''
     def sgds = glowgenes_sgds ? "--SGDS ${glowgenes_sgds}" : ''
     def gene_filter = gene_list ? "--genefilter ${gene_list}" : ''
+    def diseaseinterpro = interpro2disease ? "--interprodisease ${interpro2disease}" : ''
+    def diseaseslim = slim2disease ? "--slimdisease ${slim2disease}" : ''
 
     """
 
@@ -42,6 +46,8 @@ process POSTVEP {
     ${glowgenes} \\
     ${sgds} \\
     ${gene_filter} \\
+    ${diseaseinterpro} \\
+    ${diseaseslim} \\
     ${args}
 
     """

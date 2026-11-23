@@ -8,27 +8,32 @@ nextflow_process {
     tag "modules"
     tag "modules/local/postvep"
 
-    test("postvep with GLOWgenes github - vcf ") {
+
+
+    test("postvep with GLOWgenes github, interpro and slims to disease in - vcf ") {
 
             
-    when {
-        process {
-            """
-            input[0] = Channel.of([
-                [ id:'test'], // meta map
-                file("https://zenodo.org/records/15738776/files/NA12878-HG001.vep.tab.gz?download=1", checkIfExists: true),
-                file("https://zenodo.org/records/15738776/files/NA12878-HG001.HomRegions.tsv?download=1", checkIfExists: true)
-            ])
-            input[1] = file("${moduleDir}/resources/usr/bin/postVEP_modification.R", checkIfExists: true)
-            input[2] = 0.01
-            input[3] = "hg38"
-            input[4] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/master/precomputed_panelAPP/GLOWgenes_prioritization_Acute_rhabdomyolysis_GA.txt", checkIfExists: true) 
-            input[5] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/refs/heads/master/SGDS.csv", checkIfExists: true)  
-            input[6] = []  
-            input[7] = [] 
-            """
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [ id:'test'], // meta map
+                    file("https://zenodo.org/records/15738776/files/NA12878-HG001.vep.tab.gz?download=1", checkIfExists: true),
+                    file("https://zenodo.org/records/15738776/files/NA12878-HG001.HomRegions.tsv?download=1", checkIfExists: true)
+                ])
+                input[1] = file("${moduleDir}/resources/usr/bin/postVEP_modification.R", checkIfExists: true)
+                input[2] = 0.01
+                input[3] = "hg38"
+                input[4] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/master/precomputed_panelAPP/GLOWgenes_prioritization_Acute_rhabdomyolysis_GA.txt", checkIfExists: true) 
+                input[5] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/refs/heads/master/SGDS.csv", checkIfExists: true)  
+                input[6] = []  
+                input[7] = [] 
+                input[8] = file("/data-ciber/er/ER24P1AC715/vep_plugins_hg38_2024/genomic_resource_disease_associated_Interpros.tsv", checkIfExists: true)  
+                input[9] = file("/data-ciber/er/ER24P1AC715/vep_plugins_hg38_2024/genomic_resource_disease_associated_SLiMS.tsv", checkIfExists: true) 
+                
+                """
+            }
         }
-    }
 
         then {
             assertAll(
@@ -37,6 +42,41 @@ nextflow_process {
             )
         }
     }
+
+    test("postvep with GLOWgenes, not GLOWScore and no AUTOMAP - vcf ") {
+
+        
+        when {
+            process {
+                
+                """
+                input[0] = Channel.of([
+                    [ id:'test'], // meta map
+                    file("https://zenodo.org/records/15738776/files/NA12878-HG001.vep.tab.gz?download=1", checkIfExists: true),
+                    []
+                ])
+                input[1] = file("${moduleDir}/resources/usr/bin/postVEP_modification.R", checkIfExists: true)
+                input[2] = 0.01
+                input[3] = "hg38"
+                input[4] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/master/precomputed_panelAPP/GLOWgenes_prioritization_Acute_rhabdomyolysis_GA.txt", checkIfExists: true) 
+                input[5] = []           
+                input[6] = []  
+                input[7] = []  
+                input[8] = []  
+                input[9] = []      
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success},
+                { assert snapshot(process.out).match()}
+            )
+        }
+    }
+
+
 
     test("postvep with NO GLOWgenes, not GLOWScore and no AUTOMAP - vcf ") {
 
@@ -57,6 +97,8 @@ nextflow_process {
                 input[5] = []     
                 input[6] = []  
                 input[7] = []       
+                input[8] = []  
+                input[9] = [] 
                 """
             }
         }
@@ -88,6 +130,8 @@ nextflow_process {
                 input[5] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/refs/heads/master/SGDS.csv", checkIfExists: true)        
                 input[6] = []  
                 input[7] = [] 
+                input[8] = []  
+                input[9] = [] 
                 """
             }
         }
@@ -118,7 +162,9 @@ nextflow_process {
                 input[4] = file("https://raw.githubusercontent.com/TBLabFJD/GLOWgenes/master/precomputed_panelAPP/GLOWgenes_prioritization_Acute_rhabdomyolysis_GA.txt", checkIfExists: true) 
                 input[5] = []           
                 input[6] = []  
-                input[7] = []       
+                input[7] = []    
+                input[8] = []  
+                input[9] = []    
                 """
             }
         }

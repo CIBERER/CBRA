@@ -5,27 +5,30 @@
 
 library(optparse)
 library(data.table)
+library(dplyr)
+library(stringr)
+library(tidyr)
 
 #############
 # Arguments # 
 #############
 option_list = list(
-
+  
   make_option(c("-i", "--input"), type="character", default=NULL, 
               help="\t\t input TSV file (output from VEP)", metavar="character"),
   
   make_option(c("-o", "--output"), type="character", default=NULL, 
               help="\t\t Output file", metavar="character"),
-
+  
   make_option(c("-a", "--automap"), type="character", default=NULL,
               help="\t\tAutomap output file (optional)", metavar="character"),
   
   make_option(c("-f", "--maf"), type="double", default=0.1,
-               help="\t\tMinimum allele frequency to filter (currently unused)", metavar="double"),
+              help="\t\tMinimum allele frequency to filter (currently unused)", metavar="double"),
   
   make_option(c("-s", "--SGDS"), type="character", default=NULL,
-            help="\t\tGLOWgenes Score of Gene-Disease Specificity", metavar="character"),
-
+              help="\t\tGLOWgenes Score of Gene-Disease Specificity", metavar="character"),
+  
   make_option(c("-d", "--dbNSFPgene"), type="character", default=NULL, 
               help="\t\tdbNSFP_gene file", metavar="character"),
   
@@ -37,19 +40,25 @@ option_list = list(
   
   make_option(c("-D", "--domino"), type="character", default=NULL, 
               help="\t\tdomino file", metavar="character"),
-
+  
   make_option(c("-e", "--expression"), type="character", default=NULL, 
-            help="\t\ttissue expression file", metavar="character"),
+              help="\t\ttissue expression file", metavar="character"),
   
   make_option(c("-g", "--genefilter"), type="character", default=NULL,
               help="\t\tGene list to filter the resutls", metavar="character"),
   
   make_option(c("-w", "--glowgenes"), type="character", default=NULL,
               help="\t\tGLOWgenes output file to annotate and srt the results", metavar="character"),
-
+  
   make_option(c("-p", "--panel_annotation_file"), type="character", default=NULL,
-              help="\t\tGene-Panel file to annotate", metavar="character")
-
+              help="\t\tGene-Panel file to annotate", metavar="character"),
+  
+  make_option(c("-t", "--interprodisease"), type="character", default=NULL, 
+              help="\t\tinterpro2disease file", metavar="character"),
+  
+  make_option(c("-l", "--slimdisease"), type="character", default=NULL, 
+              help="\t\tslim2disease file", metavar="character")
+  
 )
 
 opt_parser = OptionParser(option_list=option_list)
@@ -69,6 +78,8 @@ dict_region_path <- opt$regiondict
 omim_path = opt$omim
 genefilter_path = opt$genefilter
 panels_path = opt$panel_annotation_file
+interpro_disease_path = opt$interprodisease
+slims_disease_path = opt$slimdisease
 
 required_args <- c("input", "output", "dbNSFPgene", "domino", "expression")
 missing_args <- required_args[vapply(required_args, function(x) is.null(opt[[x]]), logical(1))]
@@ -166,14 +177,14 @@ if (!is.null(glowgenes_path)){
   print("Include GLOWgenes ranking")
   glowgenes = read.delim(glowgenes_path, header = F, stringsAsFactors = F, quote = "", check.names=F)
   colnames(glowgenes) = c("SYMBOL", "score", "GLOWgenes")
-
+  
   # The genes of the list (used to run GLOWgenes) are the genes from the panel: they get GLOWgenes = 0.
   # They are removed from the GLOWgenes output to avoid duplicated rows in the merge
   if (!is.null(genefilter_path)){
     panel_genes = data.frame(SYMBOL = unique(genefilter$V1), score = NA, GLOWgenes = 0, stringsAsFactors = F)
     glowgenes = rbind(panel_genes, glowgenes[!glowgenes$SYMBOL %in% panel_genes$SYMBOL, ])
   }
-
+  
   vep = merge_by_gene(vep, glowgenes[c("SYMBOL", "GLOWgenes")], "SYMBOL", "SYMBOL", "GLOWgenes")
 }
 
@@ -195,7 +206,7 @@ if (!is.null(omim_path)){
   print("Include OMIM")
   omim = read.delim(omim_path, header = F, stringsAsFactors = F, comment.char = "#", quote = "", check.names=F)
   colnames(omim) = c("Chromosome", "Genomic_Position_Start", "Genomic Position End", "Cyto_Location", "Computed_Cyto_Location", "MIM_Number",
-    "Gene_Symbols", "Gene_Name",	"Approved_Gene_Symbol", "Entrez_Gene_ID", "Ensembl_Gene_ID", "Comments", "Phenotypes", "Mouse_Gene_Symbol-ID")
+                     "Gene_Symbols", "Gene_Name",	"Approved_Gene_Symbol", "Entrez_Gene_ID", "Ensembl_Gene_ID", "Comments", "Phenotypes", "Mouse_Gene_Symbol-ID")
   vep = merge_by_gene(vep, omim, "SYMBOL", "Approved_Gene_Symbol", "OMIM")
 }
 
@@ -216,6 +227,117 @@ vep = merge_by_gene(vep, domino, "SYMBOL", "Gene_name", "domino")
 expression = read.delim(expression_path, header = TRUE, stringsAsFactors = F, quote = "")
 vep = merge_by_gene(vep, expression, "SYMBOL", "Gene.name", "expression")
 
+
+# include protein domains associated to disease
+if (!is.null(interpro_disease_path)){
+  
+  #### 1) Set new columns: NP_id and aa_pos
+  vep <- vep %>%
+    mutate(
+      # Extract NP (before ":")
+      NP_id = stringr::str_extract(HGVSp, "^[^:]+"),
+      
+      # Remove version (e.g., NP_033655.5 -> NP_033655)
+      NP_id = stringr::str_remove(NP_id, "\\.\\d+$"),
+      
+      # Extract aminoacid position
+      aa_pos = stringr::str_extract(HGVSp, "(?<=p\\.[A-Za-z]{3})\\d+"),
+      aa_pos = as.numeric(aa_pos)
+    )
+  
+  #### 2) Load and paste interpro2disease columns
+  
+  interpro = read.delim(interpro_disease_path, header = TRUE, stringsAsFactors = F, quote = "")
+  interpro <- interpro %>% dplyr::rename(Gene_Name_interpro = Gene.name) # there is another column in vep dataframe called Gene.name
+  interpro <- interpro %>%
+    tidyr::separate_rows(pathology, sep = ";")
+  
+  vep <- vep %>%
+    dplyr::left_join(
+      interpro,
+      by = c("NP_id" = "RefSeq.peptide.ID"),
+      relationship = "many-to-many"
+    ) %>%
+    dplyr::mutate(
+      match_flag = aa_pos >= Interpro.start & aa_pos <= Interpro.end,
+      
+      Interpro.Desc_ID_disease = ifelse(
+        match_flag,
+        paste(Interpro.Description, ID, pathology, sep = "||"),
+        NA_character_
+      ),
+      
+      disease2interpro = ifelse(
+        match_flag,
+        pathology,
+        NA_character_
+      )
+    ) %>%
+    dplyr::select(names(vep), Interpro.Desc_ID_disease, disease2interpro) %>% 
+    dplyr::select(-NP_id, -aa_pos) %>% 
+    distinct() 
+}
+
+# include SLIMs associated to disease
+if (!is.null(slims_disease_path)){
+  
+  #### 1) Set new columns: NP_id and aa_pos
+  vep <- vep %>%
+    mutate(
+      # Extract NP (before ":")
+      NP_id = stringr::str_extract(HGVSp, "^[^:]+"),
+      
+      # Remove version (e.g., NP_033655.5 -> NP_033655)
+      NP_id = stringr::str_remove(NP_id, "\\.\\d+$"),
+      
+      # Extract amino acid position
+      aa_pos = stringr::str_extract(HGVSp, "(?<=p\\.[A-Za-z]{3})\\d+"),
+      aa_pos = as.numeric(aa_pos)
+    )
+  
+  #### 2) Load and paste slims2disease columns
+  slims = read.delim(slims_disease_path, header = TRUE, stringsAsFactors = F, quote = "")
+  slims <- slims %>% dplyr::rename(Gene_Name_slims = Gene_Name) # maintain same with interpro filtering syntax
+  slims <- slims %>%
+    tidyr::separate_rows(pathology, sep = ";")
+  
+  vep <- vep %>%
+    dplyr::mutate(
+      NP_id_full = stringr::str_extract(HGVSp, "^[^:]+")
+    ) %>%
+    dplyr::left_join(
+      slims,
+      by = c("NP_id_full" = "RefSeq_peptideID"),
+      relationship = "many-to-many"
+    ) %>%
+    dplyr::mutate(
+      match_flag = aa_pos >= Candidate_Instance_Start &
+        aa_pos <= Candidate_Instance_Stop,
+      
+      # ELM info -> NA only for NO_FUNCTION_ASSIGNED
+      ELM.ID_Desc_Slim = dplyr::case_when(
+        match_flag & ELM_Identifier != "NO_FUNCTION_ASSIGNED" ~
+          paste(ELM_Identifier, ELM_Description, ELM_SLiM, sep = "||"),
+        TRUE ~ NA_character_
+      ),
+      
+      # Candidate info: ALWAYS for matches (even NO_FUNCTION_ASSIGNED)
+      Candidate.Slim_Instance = dplyr::case_when(
+        match_flag ~
+          paste(Candidate_SLiM, Candidate_Instance, sep = "||"),
+        TRUE ~ NA_character_
+      ),
+      
+      # Pathology: ALWAYS for matches
+      disease2slim = dplyr::case_when(
+        match_flag ~ pathology,
+        TRUE ~ NA_character_
+      )
+    ) %>%
+    dplyr::select(names(vep), ELM.ID_Desc_Slim, Candidate.Slim_Instance, disease2slim) %>%
+    dplyr::select(-NP_id, -aa_pos) %>% 
+    distinct()
+}
 
 ### create output dataframe
 df_out  = data.frame(row.names = 1:nrow(vep), stringsAsFactors = F)
@@ -271,6 +393,22 @@ df_out$DISTANCE = as.numeric(vep$DISTANCE)
 df_out$STRAND = vep$STRAND
 df_out$Interpro_domain = vep$Interpro_domain
 df_out$Domino_Score = vep$Domino_Score
+
+
+#=================================================#
+# Slims and Protein Domains associated to disease #
+#=================================================#
+print("Slims and Protein Domains associated to disease")
+
+if (!is.null(interpro_disease_path)) {
+  df_out$Interpro.Desc_ID_disease <- as.character(vep$Interpro.Desc_ID_disease)
+  df_out$disease2interpro <- as.character(vep$disease2interpro)
+}
+if (!is.null(slims_disease_path)) {
+  df_out$ELM.ID_Desc_Slim <- as.character(vep$ELM.ID_Desc_Slim)
+  df_out$Candidate.Slim_Instance <- as.character(vep$Candidate.Slim_Instance)
+  df_out$disease2slim <- as.character(vep$disease2slim)
+}
 
 
 #===============#
@@ -334,7 +472,7 @@ df_out$FJD_MAF_AF_DS_IRD = first_num(vep$FJD_MAF_AF_DS_irdt)
 df_out$FJD_MAF_AC_DS_IRD = first_num(vep$FJD_MAF_AC_DS_irdt)
 df_out$FJD_MAF_AF_P_IRD = first_num(vep$FJD_MAF_AF_P_eyeg)
 df_out$FJD_MAF_AC_P_IRD = first_num(vep$FJD_MAF_AC_P_eyeg)
-                                             
+
 df_out$denovoVariants_SAMPLE_CT = vep$denovoVariants_SAMPLE_CT
 
 
@@ -393,7 +531,7 @@ df_pathogenic_predictors$`LIST-S2_pred` = patho_norm_func(vep$`LIST-S2_pred`)
 df_pathogenic_predictors$Aloft_pred = patho_norm_func(vep$Aloft_pred)
 df_pathogenic_predictors$`fathmm-MKL_coding_pred` = patho_norm_func(vep$`fathmm-MKL_coding_pred`)
 df_pathogenic_predictors$`fathmm-XF_coding_pred` = patho_norm_func(vep$`fathmm-XF_coding_pred`)
-  
+
 
 df_out$N_Pathogenic_pred = rowSums(df_pathogenic_predictors == "D")
 df_out$N_Benign_pred = rowSums(df_pathogenic_predictors == "T")
@@ -414,22 +552,22 @@ spliceai_cols = c("SpliceAI_SNV_SpliceAI", "SpliceAI_INDEL_SpliceAI")
 
 # Select one SpliceAI prediction per row
 for (j in spliceai_cols) {
-
+  
   if (!j %in% colnames(vep)) {
     print(paste0("There is no ", j, " column"))
     vep[, (j) := NA_character_]
   }
-
+  
   multi_gene_sites <- which(!is.na(vep[[j]]) & grepl(",", vep[[j]], fixed = TRUE))
-
+  
   for (i in multi_gene_sites) {
-
+    
     splice_predictions <- do.call(rbind, strsplit(strsplit(vep[[j]][i], ",", fixed = TRUE)[[1]], "|", fixed = TRUE))
-
+    
     # Skip malformed annotations
     if (ncol(splice_predictions) < 10)
       next
-
+    
     # If one prediction matches the annotated SYMBOL, keep it
     if (!is.na(vep$SYMBOL[i]) && vep$SYMBOL[i] %in% splice_predictions[, 2]) {
       selected_row <- which(splice_predictions[, 2] == vep$SYMBOL[i])[1]
@@ -440,7 +578,7 @@ for (j in spliceai_cols) {
       selected_row <- which.max(max_scores)
       if (length(selected_row) == 0) selected_row <- 1
     }
-
+    
     set(vep, i = i, j = j, value = paste(splice_predictions[selected_row, ], collapse = "|"))
   }
 }
@@ -450,13 +588,13 @@ no_indel <- is.na(vep$SpliceAI_INDEL_SpliceAI)
 vep$SpliceAI_INDEL_SpliceAI[no_indel] <- vep$SpliceAI_SNV_SpliceAI[no_indel]
 
 split_spliceai <- function(x) {
-
+  
   if (is.na(x))
     return(rep(NA_character_, 10))
-
+  
   parts <- strsplit(x, "|", fixed = TRUE)[[1]]
   length(parts) <- 10
-
+  
   parts
 }
 
@@ -530,7 +668,7 @@ df_out$skel_muscle_RNA_tissue_consensus = round(vep$skeletal.muscle,2)
 df_out$skin_RNA_tissue_consensus = round(vep$skin,2)
 df_out$mean_expression_RNA_tissue_consensus = round(vep$mean_exp,2)
 df_out$retina_ratio_exp_RNA_tissue_consensus = round(vep$retina_ratio, 2)
-                           
+
 df_out$Original_pos = vep$SAMPLE_Original_pos
 df_out$variant_id = vep$SAMPLE_variant_id
 
