@@ -57,7 +57,13 @@ option_list = list(
               help="\t\tinterpro2disease file", metavar="character"),
   
   make_option(c("-l", "--slimdisease"), type="character", default=NULL, 
-              help="\t\tslim2disease file", metavar="character")
+              help="\t\tslim2disease file", metavar="character"),
+  
+  make_option(c("-t", "--godisease"), type="character", default=NULL, 
+              help="\t\tgo2disease file", metavar="character"),
+  
+  make_option(c("-l", "--reactomedisease"), type="character", default=NULL, 
+              help="\t\treactome2disease file", metavar="character")
   
 )
 
@@ -80,6 +86,9 @@ genefilter_path = opt$genefilter
 panels_path = opt$panel_annotation_file
 interpro_disease_path = opt$interprodisease
 slims_disease_path = opt$slimdisease
+GOs_disease_path=opt$godisease
+Reactomes_disease_path=opt$reactomedisease
+
 
 required_args <- c("input", "output", "dbNSFPgene", "domino", "expression")
 missing_args <- required_args[vapply(required_args, function(x) is.null(opt[[x]]), logical(1))]
@@ -249,8 +258,8 @@ if (!is.null(interpro_disease_path)){
   
   interpro = read.delim(interpro_disease_path, header = TRUE, stringsAsFactors = F, quote = "")
   interpro <- interpro %>% dplyr::rename(Gene_Name_interpro = Gene.name) # there is another column in vep dataframe called Gene.name
-  interpro <- interpro %>%
-    tidyr::separate_rows(pathology, sep = ";")
+  #interpro <- interpro %>%
+    #tidyr::separate_rows(pathology, sep = ";")
   
   vep <- vep %>%
     dplyr::left_join(
@@ -298,8 +307,8 @@ if (!is.null(slims_disease_path)){
   #### 2) Load and paste slims2disease columns
   slims = read.delim(slims_disease_path, header = TRUE, stringsAsFactors = F, quote = "")
   slims <- slims %>% dplyr::rename(Gene_Name_slims = Gene_Name) # maintain same with interpro filtering syntax
-  slims <- slims %>%
-    tidyr::separate_rows(pathology, sep = ";")
+  #slims <- slims %>%
+    #tidyr::separate_rows(pathology, sep = ";")
   
   vep <- vep %>%
     dplyr::mutate(
@@ -337,6 +346,68 @@ if (!is.null(slims_disease_path)){
     dplyr::select(names(vep), ELM.ID_Desc_Slim, Candidate.Slim_Instance, disease2slim) %>%
     dplyr::select(-NP_id, -aa_pos) %>% 
     distinct()
+}
+
+## include Reactome pathways associated to disease 
+if (!is.null(Reactomes_disease_path)){
+  Reactomes_disease = read.delim(Reactomes_disease_path, header = TRUE, stringsAsFactors = F, quote = "")
+  
+  #change white spaces between diseases' words for dashes
+  dash <- function(x) gsub("\\s+", "-", trimws(x))
+  reactome_df <- unique(data.table(
+    Pathway.Reactome_ID          = Reactomes_disease[[1]],
+    Pathway.Reactome_description = Reactomes_disease[[2]],
+    gene_symbol    = Reactomes_disease[[3]],
+    disease        = dash(Reactomes_disease[[4]])
+  ))
+  
+  # Step 1: one row per gene + Reactome term, pathologies joined with ";"
+  per_term <- reactome_df[, .(diseases = paste(unique(disease[!is.na(disease)]), collapse = ";")),
+                          by = .(gene_symbol, Pathway.Reactome_description, Pathway.Reactome_ID)]
+  per_term[, entry := paste(Pathway.Reactome_description, Pathway.Reactome_ID, diseases, sep = " || ")]
+  
+  # Step 2: one row per gene, terms joined with " --- "
+  parsed_Reactomes_disease <- per_term[, .(
+    Pathway.Reactome.Desc_ID_disease = paste(entry, collapse = " --- ")
+  ), by = gene_symbol]
+  
+  # All unique pathologies per gene, joined with ";"
+  disease_per_gene <- reactome_df[, .(disease2reactome = paste(unique(disease[!is.na(disease)]), collapse = ";")),
+                                  by = gene_symbol]
+  parsed_Reactomes_disease <- merge(parsed_Reactomes_disease, disease_per_gene, by = "gene_symbol")
+  
+  vep <- merge_by_gene(vep, parsed_Reactomes_disease, "SYMBOL", "gene_symbol", "disease2Reactome")
+}
+
+## include GOs biological processes associated to disease 
+if (!is.null(GOs_disease_path)){
+  GOs_disease = read.delim(GOs_disease_path, header = TRUE, stringsAsFactors = F, quote = "")
+  
+  #change white spaces between diseases' words for dashes 
+  dash <- function(x) gsub("\\s+", "-", trimws(x))
+  go_df <- unique(data.table(
+    GO_ID          = GOs_disease[[1]],
+    go_description = GOs_disease[[2]],
+    gene_symbol    = GOs_disease[[3]],
+    disease        = dash(GOs_disease[[4]])
+  ))
+  
+  # Step 1: one row per gene + GO term, pathologies joined with ";"
+  per_term <- go_df[, .(diseases = paste(unique(disease[!is.na(disease)]), collapse = ";")),
+                    by = .(gene_symbol, go_description, GO_ID)]
+  per_term[, entry := paste(go_description, GO_ID, diseases, sep = " || ")]
+  
+  # Step 2: one row per gene, terms joined with " --- "
+  parsed_GOs_disease <- per_term[, .(
+    GO.Desc_ID_disease = paste(entry, collapse = " --- ")
+  ), by = gene_symbol]
+  
+  # All unique pathologies per gene, joined with ";"
+  disease_per_gene <- go_df[, .(disease2GO_BP = paste(unique(disease[!is.na(disease)]), collapse = ";")),
+                            by = gene_symbol]
+  parsed_GOs_disease <- merge(parsed_GOs_disease, disease_per_gene, by = "gene_symbol")
+  
+  vep <- merge_by_gene(vep, parsed_GOs_disease, "SYMBOL", "gene_symbol", "disease2GO_BP")
 }
 
 ### create output dataframe
@@ -426,8 +497,14 @@ df_out$Orphanet_association_type = vep$Orphanet_association_type
 df_out$HPO_name = vep$HPO_name
 df_out$PUBMED = vep$PUBMED
 
-
-
+if (!is.null(Reactomes_disease_path)) {
+  df_out$Pathway.Reactome.Desc_ID_disease <- as.character(vep$Pathway.Reactome.Desc_ID_disease)
+  df_out$disease2reactome <- as.character(vep$disease2reactome)
+}
+if (!is.null(GOs_disease_path)) {
+  df_out$GO.Desc_ID_disease <- as.character(vep$GO.Desc_ID_disease)
+  df_out$disease2GO <- as.character(vep$disease2GO)
+}
 
 
 #=============#
