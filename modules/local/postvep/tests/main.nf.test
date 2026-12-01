@@ -30,7 +30,8 @@ nextflow_process {
                 input[7] = [] 
                 input[8] = file("/data-ciber/er/ER24P1AC715/vep_plugins_hg38_2024/genomic_resource_disease_associated_Interpros.tsv", checkIfExists: true)  
                 input[9] = file("/data-ciber/er/ER24P1AC715/vep_plugins_hg38_2024/genomic_resource_disease_associated_SLiMS.tsv", checkIfExists: true) 
-                
+                input[10] = file("/data-ciber/er/ER24P1AC715/annotations_gene_2024/genomic_resource_disease_associated_GOs.tsv", checkIfExists: true)  
+                input[11] = file("/data-ciber/er/ER24P1AC715/annotations_gene_2024/genomic_resource_disease_associated_ReactomePathways.tsv", checkIfExists: true) 
                 """
             }
         }
@@ -64,6 +65,8 @@ nextflow_process {
                 input[7] = []  
                 input[8] = []  
                 input[9] = []      
+                input[10] = []  
+                input[11] = []   
                 """
             }
         }
@@ -99,6 +102,8 @@ nextflow_process {
                 input[7] = []       
                 input[8] = []  
                 input[9] = [] 
+                input[10] = []  
+                input[11] = []  
                 """
             }
         }
@@ -132,6 +137,8 @@ nextflow_process {
                 input[7] = [] 
                 input[8] = []  
                 input[9] = [] 
+                input[10] = []  
+                input[11] = []  
                 """
             }
         }
@@ -164,7 +171,9 @@ nextflow_process {
                 input[6] = []  
                 input[7] = []    
                 input[8] = []  
-                input[9] = []    
+                input[9] = []  
+                input[10] = []  
+                input[11] = []    
                 """
             }
         }

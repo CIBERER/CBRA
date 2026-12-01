@@ -376,6 +376,10 @@ workflow SNVS {
 
         ch_slim2disease = params.slim2disease ? Channel.fromPath(params.slim2disease, checkIfExists: true).collect() : Channel.value([])
 
+        ch_go2disease = params.go2disease ? Channel.fromPath(params.go2disease, checkIfExists: true).collect() : Channel.value([])
+
+        ch_reactome2disease = params.reactome2disease ? Channel.fromPath(params.reactome2disease, checkIfExists: true).collect() : Channel.value([])
+
         if (params.vep_cache_path) { ch_vep_cache_path = Channel.fromPath(params.vep_cache_path, checkIfExists: true).collect() } else { 
             // Define your meta_vep
             def meta_vep = [id: "vep_${params.assembly}", assembly: params.assembly]
@@ -409,7 +413,9 @@ workflow SNVS {
             ch_gene_list,
             ch_extra_files_pvm,
             ch_interpro2disease,
-            ch_slim2disease
+            ch_slim2disease,
+            ch_go2disease,
+            ch_reactome2disease
         )
         ch_versions = ch_versions.mix(SNV_ANNOTATION.out.versions)
     }
