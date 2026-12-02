@@ -59,10 +59,10 @@ option_list = list(
   make_option(c("-l", "--slimdisease"), type="character", default=NULL, 
               help="\t\tslim2disease file", metavar="character"),
   
-  make_option(c("-t", "--godisease"), type="character", default=NULL, 
+  make_option(c("-G", "--godisease"), type="character", default=NULL, 
               help="\t\tgo2disease file", metavar="character"),
   
-  make_option(c("-l", "--reactomedisease"), type="character", default=NULL, 
+  make_option(c("-R", "--reactomedisease"), type="character", default=NULL, 
               help="\t\treactome2disease file", metavar="character")
   
 )
@@ -410,6 +410,7 @@ if (!is.null(GOs_disease_path)){
   vep <- merge_by_gene(vep, parsed_GOs_disease, "SYMBOL", "gene_symbol", "disease2GO_BP")
 }
 
+
 ### create output dataframe
 df_out  = data.frame(row.names = 1:nrow(vep), stringsAsFactors = F)
 
@@ -475,12 +476,12 @@ if (!is.null(interpro_disease_path)) {
   df_out$Interpro.Desc_ID_disease <- as.character(vep$Interpro.Desc_ID_disease)
   df_out$disease2interpro <- as.character(vep$disease2interpro)
 }
+
 if (!is.null(slims_disease_path)) {
   df_out$ELM.ID_Desc_Slim <- as.character(vep$ELM.ID_Desc_Slim)
   df_out$Candidate.Slim_Instance <- as.character(vep$Candidate.Slim_Instance)
   df_out$disease2slim <- as.character(vep$disease2slim)
 }
-
 
 #===============#
 # Pathogenicity #
