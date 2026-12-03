@@ -51,6 +51,27 @@ input:
       type: file
       description: Score of Gene-Disease Associations (SGDs) file. Available at https://github.com/TBLabFJD/GLOWgenes/blob/master/precomputed_panelAPP/GLOWgenes_precomputed_panelAPP.tsv
       pattern: "*.{tsv}"
+  
+  - interpro2disease: 
+      type: file
+      description: Diseases associated to intepros (protein domains). Available at /data-ciber/er/ER24P1AC715/vep_plugins_hg38_2024/genomic_resource_disease_associated_Interpros.tsv
+      pattern: "*.{tsv}"
+  
+  - slim2disease: 
+      type: file
+      description: Diseases associated to SLiMs (short linear motifs). Available at /data-ciber/er/ER24P1AC715/vep_plugins_hg38_2024/genomic_resource_disease_associated_SLiMS.tsv
+      pattern: "*.{tsv}"
+
+  - go2disease: 
+      type: file
+      description: Diseases associated to GO Biological processes. Available at /data-ciber/er/ER24P1AC715/annotations_gene_2024/genomic_resource_disease_associated_GOs.tsv
+      pattern: "*.{tsv}"
+  
+  - reactome2disease: 
+      type: file
+      description: Diseases associated to Reactome Pathways. Available at /data-ciber/er/ER24P1AC715/annotations_gene_2024/genomic_resource_disease_associated_ReactomePathways.tsv
+      pattern: "*.{tsv}"
+
 
 output:
   - pvm_tsv:

@@ -22,6 +22,10 @@ workflow SNV_ANNOTATION {
     ch_glowgenes_sgds           // channel (optional)  : [ path(glowgenes_sgds) ]
     ch_gene_list              // channel (optional)  : [ path(gene_list) ]
     ch_extra_files_pvm          // channel (optional)  : [ path(extra_files_pvm) ]
+    ch_interpro2disease          // channel (optional)  : [ path(interpro2disease) ]
+    ch_slim2disease          // channel (optional)  : [ path(slim2disease) ]
+    ch_go2disease          // channel (optional)  : [ path(go2disease) ]
+    ch_reactome2disease          // channel (optional)  : [ path(reactome2disease) ]
 
     main:
 
@@ -106,7 +110,11 @@ workflow SNV_ANNOTATION {
         ch_glowgenes_ranking,
         ch_glowgenes_sgds,
         ch_gene_list,
-        ch_extra_files_pvm
+        ch_extra_files_pvm,
+        ch_interpro2disease,
+        ch_slim2disease,
+        ch_go2disease,
+        ch_reactome2disease
     )
 
     
