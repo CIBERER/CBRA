@@ -1,0 +1,59 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "basespace_copy"
+description: |
+  Downloads the FASTQ files of one sample from BaseSpace (port of PARROT-FJD BS_COPY_GUR).
+  Selects the datasets of the sample from datasets.txt (exact match: `SAMPLE` or `SAMPLE_...`),
+  downloads them with `<baseuser>bs -c <workinggroup> download dataset` and merges all lanes
+  into one R1 and one R2 file. The output has the same structure as the reads from the
+  CBRA input samplesheet, so it can go directly into FASTQC / MAPPING.
+keywords:
+  - basespace
+  - illumina
+  - download
+  - fastq
+tools:
+  - "bs":
+      description: Illumina BaseSpace Sequence Hub command line interface (BaseSpace CLI)
+      homepage: https://developer.basespace.illumina.com/docs/content/documentation/cli/cli-overview
+
+input:
+  - sample:
+      type: string
+      description: Name of the sample to download (one line of controlsamples.txt from BASESPACE_CHECK)
+  - baseuser:
+      type: string
+      description: |
+        Prefix of the bs binary, e.g. `/home/user/bin/` (the module runs `<baseuser>bs`).
+        Empty string to use `bs` from the PATH (or from the container).
+  - workinggroup:
+      type: string
+      description: |
+        BaseSpace working group (bs config name), used in every call as `bs -c <workinggroup>`,
+        e.g. `FJD` or `personal`
+  - datasets:
+      type: file
+      description: BaseSpace datasets (Id,Name) from BASESPACE_CHECK
+      pattern: "datasets.txt"
+
+output:
+  - reads:
+      - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${sample}_R{1,2}.fastq.gz":
+          type: file
+          description: Paired-end FASTQ files of the sample, all lanes merged
+          pattern: "*_R{1,2}.fastq.gz"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@guriaregojo"
+maintainers:
+  - "@guriaregojo"

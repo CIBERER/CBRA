@@ -1,0 +1,170 @@
+{
+    "no samples -> whole project downloaded and reported": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE1",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE1_R1.fastq.gz",
+                        "SAMPLE1_R2.fastq.gz"
+                    ]
+                ],
+                [
+                    {
+                        "id": "SAMPLE10",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE10_R1.fastq.gz",
+                        "SAMPLE10_R2.fastq.gz"
+                    ]
+                ],
+                [
+                    {
+                        "id": "SAMPLE2",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE2_R1.fastq.gz",
+                        "SAMPLE2_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "samples2analyce.txt:md5,8156321476b770afbfa47d8f271d3719"
+            ],
+            [
+                "controlsamples.txt:md5,8156321476b770afbfa47d8f271d3719"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:33:22.717919427",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "CNV mode + SAMPLE1 -> 3 samples downloaded, 1 reported": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE1",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE1_R1.fastq.gz",
+                        "SAMPLE1_R2.fastq.gz"
+                    ]
+                ],
+                [
+                    {
+                        "id": "SAMPLE10",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE10_R1.fastq.gz",
+                        "SAMPLE10_R2.fastq.gz"
+                    ]
+                ],
+                [
+                    {
+                        "id": "SAMPLE2",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE2_R1.fastq.gz",
+                        "SAMPLE2_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ],
+            [
+                "controlsamples.txt:md5,8156321476b770afbfa47d8f271d3719"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:33:10.768467882",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE1",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE1_R1.fastq.gz",
+                        "SAMPLE1_R2.fastq.gz"
+                    ]
+                ],
+                [
+                    {
+                        "id": "SAMPLE2",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE2_R1.fastq.gz",
+                        "SAMPLE2_R2.fastq.gz"
+                    ]
+                ],
+                [
+                    {
+                        "id": "SAMPLE3",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE3_R1.fastq.gz",
+                        "SAMPLE3_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ],
+            [
+                "controlsamples.txt:md5,54e48604e7b07069d3b08141d1b298cb"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:33:28.482824327",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "SNV only + SAMPLE1 -> only SAMPLE1 downloaded": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE1",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE1_R1.fastq.gz",
+                        "SAMPLE1_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ],
+            [
+                "controlsamples.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:33:16.748520885",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    }
+}

@@ -1,0 +1,130 @@
+// nf-test for BS_COPY (port of PARROT BS_COPY_GUR)
+//
+// Uses the MOCK bs in tests/basespace_mock/bs (no BaseSpace connection).
+// Run WITHOUT a container profile so the mock (a host path) is visible:
+//     nf-test test modules/local/base_space_copy/tests/main.nf.test
+//
+// Inputs: [0] sample  [1] baseuser  [2] workinggroup  [3] datasets.txt
+
+nextflow_process {
+
+    name "Test Process BS_COPY"
+    script "../main.nf"
+    process "BS_COPY"
+
+    tag "modules"
+    tag "modules_local"
+    tag "basespace_copy"
+    tag "basespace"
+
+    test("SAMPLE1 -> two lanes merged, CBRA reads format") {
+
+        when {
+            process {
+                """
+                input[0] = "SAMPLE1"
+                input[1] = "${projectDir}/tests/basespace_mock/"
+                input[2] = "FJD"
+                input[3] = file("${projectDir}/tests/basespace_mock/datasets.txt", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def out   = process.out.reads[0]
+            def meta  = out[0]
+            def reads = out[1]
+            assertAll(
+                { assert process.success },
+                // same shape as INPUT_CHECK.out.reads: [ meta, [R1, R2] ]
+                { assert meta.id == 'SAMPLE1' },
+                { assert meta.single_end == false },
+                { assert reads.size() == 2 },
+                { assert file(reads[0]).name == 'SAMPLE1_R1.fastq.gz' },
+                { assert file(reads[1]).name == 'SAMPLE1_R2.fastq.gz' },
+                // both lanes merged, in lane order, and R1/R2 not mixed
+                { assert path(reads[0]).linesGzip.findAll { it.startsWith('@') } == ['@ds1a_R1', '@ds1b_R1'] },
+                { assert path(reads[1]).linesGzip.findAll { it.startsWith('@') } == ['@ds1a_R2', '@ds1b_R2'] },
+                { assert path(process.out.versions[0]).text.contains('bs:') },
+                { assert snapshot(
+                    process.out.reads.collect { m, fq -> [ m, fq.collect { file(it).name } ] },
+                    process.out.versions
+                  ).match() }
+            )
+        }
+    }
+
+    test("SAMPLE10 -> only its own dataset (no SAMPLE1 lanes)") {
+
+        when {
+            process {
+                """
+                input[0] = "SAMPLE10"
+                input[1] = "${projectDir}/tests/basespace_mock/"
+                input[2] = "personal"
+                input[3] = file("${projectDir}/tests/basespace_mock/datasets.txt", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            def reads = process.out.reads[0][1]
+            assertAll(
+                { assert process.success },
+                { assert process.out.reads[0][0].id == 'SAMPLE10' },
+                { assert path(reads[0]).linesGzip.findAll { it.startsWith('@') } == ['@ds10_R1'] },
+                { assert path(reads[1]).linesGzip.findAll { it.startsWith('@') } == ['@ds10_R2'] },
+                { assert snapshot(
+                    process.out.reads.collect { m, fq -> [ m, fq.collect { file(it).name } ] },
+                    process.out.versions
+                  ).match() }
+            )
+        }
+    }
+
+    test("sample without datasets -> fails") {
+
+        when {
+            process {
+                """
+                input[0] = "SAMPLE99"
+                input[1] = "${projectDir}/tests/basespace_mock/"
+                input[2] = "FJD"
+                input[3] = file("${projectDir}/tests/basespace_mock/datasets.txt", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = "SAMPLE1"
+                input[1] = ""
+                input[2] = "FJD"
+                input[3] = file("${projectDir}/tests/basespace_mock/datasets.txt", checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.reads[0][0].id == 'SAMPLE1' },
+                { assert process.out.reads[0][1].size() == 2 },
+                { assert snapshot(
+                    process.out.reads.collect { m, fq -> [ m, fq.collect { file(it).name } ] },
+                    process.out.versions
+                  ).match() }
+            )
+        }
+    }
+}

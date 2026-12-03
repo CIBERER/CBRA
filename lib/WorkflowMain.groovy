@@ -47,8 +47,8 @@ class WorkflowMain {
         NfcoreTemplate.awsBatch(workflow, params)
 
         // Check input has been provided
-        if (!params.input) {
-            Nextflow.error("Please provide an input samplesheet to the pipeline e.g. '--input samplesheet.csv'")
+        if (!params.input && !params.basespace_project) {
+            Nextflow.error("Please provide an input samplesheet ('--input samplesheet.csv') or a BaseSpace project ('--basespace_project MY_PROJECT')")
         }
     }
     //

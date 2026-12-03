@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: "basespace_input"
+description: |
+  Subworkflow to use a BaseSpace project as input of CBRA instead of the samplesheet (--input).
+  Checks the project and the requested samples (BS_CHECK), downloads the FASTQ files of every
+  sample to map (BS_COPY, one task per sample) and writes a samplesheet (sample,fastq_1,fastq_2)
+  with the downloaded files. The reads are emitted with the same structure as the reads from
+  the samplesheet, so the rest of CBRA (FASTQC, MAPPING, SNVs, CNVs) runs in the same execution.
+  When CNV calling is requested (cnv_mode) and samples are given, all the samples of the project are
+  downloaded as CNV controls, but only the given samples are reported (samples2analyce).
+
+keywords:
+  - basespace
+  - illumina
+  - download
+  - fastq
+  - samplesheet
+
+components:
+  - basespace_check
+  - basespace_copy
+
+input:
+  - project:
+      type: value
+      description: |
+        BaseSpace project name
+  - baseuser:
+      type: value
+      description: |
+        Prefix of the bs binary, e.g. `/home/user/bin/`. Empty string to use `bs` from the PATH.
+  - workinggroup:
+      type: value
+      description: |
+        BaseSpace working group, used in every bs call as `bs -c <workinggroup>` (e.g. FJD, personal)
+  - samples:
+      type: file
+      description: |
+        (Optional). Text file with one sample name per line (samples to report). `[]` for all the samples of the project.
+      pattern: "*.{txt}"
+  - cnv_mode:
+      type: value
+      description: |
+        true if CNV calling (WES) is requested: all project samples are downloaded as controls
+
+output:
+  - reads:
+      type: file
+      description: |
+        Downloaded FASTQ files, one element per sample
+        Structure: [ val(meta), [ path(R1), path(R2) ] ]
+      pattern: "*_R{1,2}.fastq.gz"
+  - samples2analyce:
+      type: file
+      description: |
+        Samples whose results are reported (one per line)
+        Structure: [ path(samples2analyce.txt) ]
+      pattern: "samples2analyce.txt"
+  - controlsamples:
+      type: file
+      description: |
+        Samples downloaded and mapped (one per line)
+        Structure: [ path(controlsamples.txt) ]
+      pattern: "controlsamples.txt"
+  - samplesheet:
+      type: file
+      description: |
+        CBRA samplesheet (sample,fastq_1,fastq_2) pointing to the published FASTQ files in <outdir>/basespace/fastq
+        Structure: [ path(samplesheet_basespace.csv) ]
+      pattern: "samplesheet_basespace.csv"
+  - versions:
+      type: file
+      description: |
+        File containing software versions
+        Structure: [ path(versions.yml) ]
+      pattern: "versions.yml"
+
+authors:
+  - "@guriaregojo"
+maintainers:
+  - "@guriaregojo"

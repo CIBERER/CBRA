@@ -11,7 +11,6 @@
             "fa_icon": "fas fa-terminal",
             "description": "Define where the pipeline should find input data and save output data.",
             "required": [
-                "input",
                 "outdir"
             ],
             "properties": {
@@ -24,6 +23,39 @@
                     "description": "Path to comma-separated file containing information about the samples in the experiment.",
                     "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
                     "fa_icon": "fas fa-file-csv"
+                },
+                                "basespace_project": {
+                    "type": "string",
+                    "description": "BaseSpace project name. If set, FASTQs are downloaded from BaseSpace instead of reading --input (requires --mapping and --basespace_workinggroup).",
+                    "fa_icon": "fas fa-cloud-download-alt"
+                },
+                "basespace_samples": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Optional txt file with one sample per line. Only these samples are reported; with --svs on WES all project samples are still downloaded as CNV controls.",
+                    "fa_icon": "fas fa-list"
+                },
+                "baseuser": {
+                    "type": "string",
+                    "description": "Optional prefix to the BaseSpace 'bs' binary (e.g. ./ or /home/user/bin/). Empty = bs from PATH.",
+                    "fa_icon": "fas fa-user"
+                },
+                "basespace_workinggroup": {
+                    "type": "string",
+                    "description": "BaseSpace working group. Required with --basespace_project; every bs call becomes 'bs -c <workinggroup> ...', e.g. FJD or personal.",
+                    "fa_icon": "fas fa-users",
+                    "enum": [
+                        "FJD",
+                        "personal"
+                    ]
+                },
+                "samples_cnvs": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Optional txt with the samples whose CNVs are reported.",
+                    "fa_icon": "fas fa-list"
                 },
                 "outdir": {
                     "type": "string",

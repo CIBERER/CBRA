@@ -1,0 +1,74 @@
+{
+    "SAMPLE1 -> two lanes merged, CBRA reads format": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE1",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE1_R1.fastq.gz",
+                        "SAMPLE1_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "versions.yml:md5,e0300d812e8cf2b317ba2b32918b16da"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:32:47.587617543",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "SAMPLE10 -> only its own dataset (no SAMPLE1 lanes)": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE10",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE10_R1.fastq.gz",
+                        "SAMPLE10_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "versions.yml:md5,e0300d812e8cf2b317ba2b32918b16da"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:32:53.285190547",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "SAMPLE1",
+                        "single_end": false
+                    },
+                    [
+                        "SAMPLE1_R1.fastq.gz",
+                        "SAMPLE1_R2.fastq.gz"
+                    ]
+                ]
+            ],
+            [
+                "versions.yml:md5,89da4e4276071f568e7641f645d636eb"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:33:04.742889389",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    }
+}

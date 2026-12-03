@@ -71,6 +71,7 @@ ch_multiqc_custom_methods_description = params.multiqc_methods_description ? fil
 // SUBWORKFLOW: Consisting of a mix of local and nf-core/modules
 //
 include { INPUT_CHECK } from '../subworkflows/local/input_check'
+include { BASESPACE_INPUT } from '../subworkflows/local/basespace_input'
 include { MAPPING } from '../subworkflows/local/mapping'
 include { GATK_VCF } from '../subworkflows/local/gatk_vcf'
 include { DRAGEN_VCF } from '../subworkflows/local/dragen_vcf'
@@ -126,12 +127,55 @@ workflow SNVS {
     ch_versions = Channel.empty()
 
     //
-    // SUBWORKFLOW: Read in samplesheet, validate and stage input files
+    // SUBWORKFLOW:
     //
-    INPUT_CHECK (
-        file(params.input)
-    )
-    ch_versions = ch_versions.mix(INPUT_CHECK.out.versions)
+    // Input comes either from BaseSpace (--basespace_project) or from the samplesheet (--input).
+    // In BaseSpace mode the downloaded reads go straight into the rest of CBRA in the SAME run.
+    // In sample sheet it reads in samplesheet, validate and stage input files
+    ch_samples2analyce_bs = Channel.empty()
+
+    if (params.basespace_project) {
+
+        if (!params.mapping) {
+            log.error "--basespace_project downloads FASTQ files, so --mapping must be enabled."
+            System.exit(1)
+        }
+        if (!params.basespace_workinggroup) {
+            log.error "--basespace_project requires --basespace_workinggroup (e.g. FJD or personal). It is used in every BaseSpace call as 'bs -c <workinggroup>'."
+            System.exit(1)
+        }
+
+        // CNV calling (WES) needs every sample of the project as control (PARROT "C" option)
+        def cnv_mode = params.svs && params.ngs_type == 'wes'
+
+        BASESPACE_INPUT (
+            params.basespace_project,
+            params.baseuser ?: '',
+            params.basespace_workinggroup,
+            params.basespace_samples ? file(params.basespace_samples, checkIfExists: true) : [],
+            cnv_mode
+        )
+        ch_versions = ch_versions.mix(BASESPACE_INPUT.out.versions)
+
+        ch_reads = BASESPACE_INPUT.out.reads
+        ch_bams  = Channel.empty()   // BaseSpace only provides FASTQs
+        ch_vcfs  = Channel.empty()
+        ch_ped   = Channel.empty()
+        ch_samples2analyce_bs = BASESPACE_INPUT.out.samples2analyce
+
+    } else {
+
+        INPUT_CHECK (
+            file(params.input)
+        )
+        ch_versions = ch_versions.mix(INPUT_CHECK.out.versions)
+
+        ch_reads = INPUT_CHECK.out.reads
+        ch_bams  = INPUT_CHECK.out.bams
+        ch_vcfs  = INPUT_CHECK.out.vcfs
+        ch_ped   = INPUT_CHECK.out.ped
+    }
+
     // TODO: OPTIONAL, you can use nf-validation plugin to create an input channel from the samplesheet with Channel.fromSamplesheet("input")
     // See the documentation https://nextflow-io.github.io/nf-validation/samplesheets/fromSamplesheet/
     // ! There is currently no tooling to help you write a sample sheet schema
@@ -174,12 +218,12 @@ workflow SNVS {
 
     // Create ch_intervals channel for snvs detection if targeted_snvs_detection is enabled and intervals file is provided
     if (params.targeted_snvs_detection && params.intervals){
-        ch_intervals = INPUT_CHECK.out.reads.map{ meta, fastqs -> tuple(meta, file(params.intervals)) }
+        ch_intervals = ch_reads.map{ meta, fastqs -> tuple(meta, file(params.intervals)) }
     } else if (params.targeted_snvs_detection && !params.intervals) {
         log.error "Targeted SNVs detection is enabled, but no intervals file is provided. Please provide an intervals file using the --intervals parameter."
         System.exit(1)
     } else {
-        ch_intervals = INPUT_CHECK.out.reads.map{ meta, fastqs -> tuple(meta, []) }
+        ch_intervals = ch_reads.map{ meta, fastqs -> tuple(meta, []) }
     }
     
     if (params.glowgenes) {
@@ -197,12 +241,12 @@ workflow SNVS {
     } else { ch_glowgenes_ranking = Channel.value([]) }
 
     if (params.mapping) {
-        fastqs = INPUT_CHECK.out.reads.map{meta, reads -> check_fastq(meta, reads)}
+        fastqs = ch_reads.map{meta, reads -> check_fastq(meta, reads)}
         
         // Ensure intervals are created for all samples
         // ch_intervals = params.intervals ? 
-        // INPUT_CHECK.out.reads.map{ meta, fastqs -> tuple(meta, file(params.intervals)) } : 
-        // INPUT_CHECK.out.reads.map{ meta, fastqs -> tuple(meta, []) }
+        // ch_reads.map{ meta, fastqs -> tuple(meta, file(params.intervals)) } : 
+        // ch_reads.map{ meta, fastqs -> tuple(meta, []) }
 
         // 
         // MODULE: Run FastQC
@@ -231,12 +275,29 @@ workflow SNVS {
     if (params.variant_calling) {
         if (params.mapping) {
             bam_file = MAPPING.out.bam
+
+            // BaseSpace + --basespace_samples + CNVs: the control samples were also downloaded and mapped,
+            // but SNVs are only called for the samples to report (like PARROT samples2analyce).
+            // The calling subworkflows join() intervals by meta, so filtering the BAMs is enough.
+            if (params.basespace_project && params.basespace_samples) {
+                ch_report_ids = ch_samples2analyce_bs
+                    .splitText()
+                    .map { it.trim() }
+                    .filter { it }
+                    .collect()
+                    .map { ids -> [ ids ] }   // wrap so combine() appends the list as ONE element
+
+                bam_file = bam_file
+                    .combine(ch_report_ids)
+                    .filter { meta, bam, bai, ids -> meta.id in ids }
+                    .map    { meta, bam, bai, ids -> [ meta, bam, bai ] }
+            }
         } else {
-            bam_file = INPUT_CHECK.out.bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
+            bam_file = ch_bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
 
             // ch_intervals = params.intervals ? 
-            // INPUT_CHECK.out.bams.map{ meta, bam, bai -> tuple(meta, file(params.intervals)) } : 
-            // INPUT_CHECK.out.bams.map{ meta, bam, bai -> tuple(meta, []) }
+            // ch_bams.map{ meta, bam, bai -> tuple(meta, file(params.intervals)) } : 
+            // ch_bams.map{ meta, bam, bai -> tuple(meta, []) }
 
         }
 
@@ -245,7 +306,7 @@ workflow SNVS {
 
             ch_intervals_genomicsdbimport = params.genomicsdbimport_interval ? Channel.fromPath(params.genomicsdbimport_interval).collect() : Channel.of([])
 
-            ch_ped = INPUT_CHECK.out.ped.unique()
+            ch_ped = ch_ped.unique()
             GATK_TRIO_VCF (
                 bam_file,
                 ch_intervals,
@@ -343,11 +404,11 @@ workflow SNVS {
         if (params.variant_calling) {
             vcf_file = final_vcf_file
         } else {
-            vcf_file = INPUT_CHECK.out.vcfs.map{ meta, vcf, tbi -> check_vcf(meta, vcf, tbi) }
+            vcf_file = ch_vcfs.map{ meta, vcf, tbi -> check_vcf(meta, vcf, tbi) }
             
             // ch_intervals = params.intervals ? 
-            // INPUT_CHECK.out.vcfs.map{ meta, vcf, tbi -> tuple(meta, file(params.intervals)) } : 
-            // INPUT_CHECK.out.vcfs.map{ meta, vcf, tbi -> tuple(meta, []) }
+            // ch_vcfs.map{ meta, vcf, tbi -> tuple(meta, file(params.intervals)) } : 
+            // ch_vcfs.map{ meta, vcf, tbi -> tuple(meta, []) }
         }
 
         ch_custom_extra_files = params.custom_extra_files ? vcf_file.map{ meta, vcf, tbi -> tuple(meta, file(params.custom_extra_files)) } : vcf_file.map{ meta, vcf, tbi -> tuple(meta, []) }
@@ -420,7 +481,7 @@ workflow SNVS {
         if (params.mapping) {
             ch_bam_svs = MAPPING.out.bam
         } else {
-            ch_bam_svs = INPUT_CHECK.out.bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
+            ch_bam_svs = ch_bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
         }
 
         //
@@ -457,7 +518,14 @@ workflow SNVS {
             bai_file_list = ch_bam_svs.map{ meta, bam, bai -> bai }.collect().map { files -> files.sort { it.name } }
 
             // define the input channels
-            samples2analyce = params.samples_cnvs ? Channel.fromPath(params.samples_cnvs, checkIfExists: true).collect() : Channel.value([])
+            // --samples_cnvs wins; otherwise, in BaseSpace mode with --basespace_samples, report only those samples
+            if (params.samples_cnvs) {
+                samples2analyce = Channel.fromPath(params.samples_cnvs, checkIfExists: true).collect()
+            } else if (params.basespace_project && params.basespace_samples) {
+                samples2analyce = ch_samples2analyce_bs.collect()
+            } else {
+                samples2analyce = Channel.value([])
+            }
 
             ch_small_variants = params.candidate_small_variants
                 ? Channel.value(file(params.candidate_small_variants))
@@ -521,7 +589,7 @@ workflow SNVS {
         if (params.mapping) {
             ch_bam_expansionhunter = MAPPING.out.bam
         } else {
-            ch_bam_expansionhunter = INPUT_CHECK.out.bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
+            ch_bam_expansionhunter = ch_bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
         }
         EXPANSIONHUNTER(
             ch_bam_expansionhunter,
@@ -542,7 +610,7 @@ workflow SNVS {
         if (params.mapping) {
             ch_bam_mosdepth = MAPPING.out.bam
         } else {
-            ch_bam_mosdepth = INPUT_CHECK.out.bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
+            ch_bam_mosdepth = ch_bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
         }
 
         if (params.mosdepth_bed) {

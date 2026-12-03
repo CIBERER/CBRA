@@ -1,0 +1,106 @@
+{
+    "samples + CNV mode -> download whole project, report only SAMPLE1": {
+        "content": [
+            [
+                "controlsamples.txt:md5,8156321476b770afbfa47d8f271d3719"
+            ],
+            [
+                "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ],
+            [
+                "datasets.txt:md5,52bcaaa7c0afa4ad6f55912f163b9e34"
+            ],
+            [
+                "versions.yml:md5,60df756c1d30f930b7d625ed4a07ce0a"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:32:09.227929262",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "no samples -> download and report whole project": {
+        "content": [
+            [
+                "controlsamples.txt:md5,8156321476b770afbfa47d8f271d3719"
+            ],
+            [
+                "samples2analyce.txt:md5,8156321476b770afbfa47d8f271d3719"
+            ],
+            [
+                "datasets.txt:md5,52bcaaa7c0afa4ad6f55912f163b9e34"
+            ],
+            [
+                "versions.yml:md5,60df756c1d30f930b7d625ed4a07ce0a"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:32:20.088378127",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    "projects.txt:md5,2db56bbcdf01576d4874379fe70618c3"
+                ],
+                "1": [
+                    "controlsamples.txt:md5,54e48604e7b07069d3b08141d1b298cb"
+                ],
+                "2": [
+                    "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+                ],
+                "3": [
+                    "datasets.txt:md5,dd5fe6d3c3aff131475c9c152127883b"
+                ],
+                "4": [
+                    "versions.yml:md5,b19d1749efc784bc95d90f25d9ec7fec"
+                ],
+                "bsprojects": [
+                    "projects.txt:md5,2db56bbcdf01576d4874379fe70618c3"
+                ],
+                "controlsamples": [
+                    "controlsamples.txt:md5,54e48604e7b07069d3b08141d1b298cb"
+                ],
+                "datasets": [
+                    "datasets.txt:md5,dd5fe6d3c3aff131475c9c152127883b"
+                ],
+                "samples2analyce": [
+                    "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+                ],
+                "versions": [
+                    "versions.yml:md5,b19d1749efc784bc95d90f25d9ec7fec"
+                ]
+            }
+        ],
+        "timestamp": "2026-12-03T16:32:41.934047149",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    },
+    "samples, SNV only -> download and report only SAMPLE1": {
+        "content": [
+            [
+                "controlsamples.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ],
+            [
+                "samples2analyce.txt:md5,6527992fb1d8beae9e6bf8b60e5428f4"
+            ],
+            [
+                "datasets.txt:md5,52bcaaa7c0afa4ad6f55912f163b9e34"
+            ],
+            [
+                "versions.yml:md5,60df756c1d30f930b7d625ed4a07ce0a"
+            ]
+        ],
+        "timestamp": "2026-12-03T16:32:14.734085974",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.2"
+        }
+    }
+}

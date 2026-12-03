@@ -1,0 +1,168 @@
+// nf-test for the BASESPACE_INPUT subworkflow (BS_CHECK -> BS_COPY -> samplesheet)
+//
+// Uses the MOCK bs in tests/basespace_mock/bs (no BaseSpace connection).
+// Run WITHOUT a container profile so the mock (a host path) is visible:
+//     nf-test test subworkflows/local/basespace_input/tests/main.nf.test
+//
+// Inputs: [0] project  [1] baseuser  [2] workinggroup  [3] samples (path or [])  [4] cnv_mode
+
+nextflow_workflow {
+
+    name "Test Subworkflow BASESPACE_INPUT"
+    script "../main.nf"
+    workflow "BASESPACE_INPUT"
+
+    tag "subworkflows"
+    tag "subworkflows_local"
+    tag "basespace_input"
+    tag "basespace"
+    tag "base_space_check"
+    tag "base_space_copy"
+
+    test("CNV mode + SAMPLE1 -> 3 samples downloaded, 1 reported") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = "TEST_PROJECT"
+                input[1] = "${projectDir}/tests/basespace_mock/"
+                input[2] = "FJD"
+                input[3] = file("${projectDir}/tests/basespace_mock/samples_SAMPLE1.txt", checkIfExists: true)
+                input[4] = true
+                """
+            }
+        }
+
+        then {
+            def ids = workflow.out.reads.collect { it[0].id }.sort()
+            def sheet = path(workflow.out.samplesheet[0]).readLines()
+            assertAll(
+                { assert workflow.success },
+                // every project sample is downloaded (CNV controls)
+                { assert ids == ['SAMPLE1', 'SAMPLE10', 'SAMPLE2'] },
+                // every element has the INPUT_CHECK.out.reads shape
+                { assert workflow.out.reads.every { it[0].single_end == false && it[1].size() == 2 } },
+                // only SAMPLE1 is reported
+                { assert path(workflow.out.samples2analyce[0]).readLines() == ['SAMPLE1'] },
+                // samplesheet: header first + one row per downloaded sample
+                { assert sheet[0] == 'sample,fastq_1,fastq_2' },
+                { assert sheet.size() == 4 },
+                { assert sheet.drop(1).collect { it.split(',')[0] }.sort() == ['SAMPLE1', 'SAMPLE10', 'SAMPLE2'] },
+                { assert sheet.drop(1).every { it.contains('/basespace/fastq/') && it.endsWith('_R2.fastq.gz') } },
+                { assert snapshot(
+                    workflow.out.reads
+                        .collect { meta, reads -> [ meta, reads.collect { file(it).name } ] }
+                        .sort { it[0].id },
+                    workflow.out.samples2analyce,
+                    workflow.out.controlsamples
+                  ).match() }
+            )
+        }
+    }
+
+    test("SNV only + SAMPLE1 -> only SAMPLE1 downloaded") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = "TEST_PROJECT"
+                input[1] = "${projectDir}/tests/basespace_mock/"
+                input[2] = "FJD"
+                input[3] = file("${projectDir}/tests/basespace_mock/samples_SAMPLE1.txt", checkIfExists: true)
+                input[4] = false
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.reads.size() == 1 },
+                { assert workflow.out.reads[0][0].id == 'SAMPLE1' },
+                { assert path(workflow.out.reads[0][1][0]).linesGzip.findAll { it.startsWith('@') } == ['@ds1a_R1', '@ds1b_R1'] },
+                { assert path(workflow.out.samples2analyce[0]).readLines() == ['SAMPLE1'] },
+                { assert snapshot(
+                    workflow.out.reads
+                        .collect { meta, reads -> [ meta, reads.collect { file(it).name } ] }
+                        .sort { it[0].id },
+                    workflow.out.samples2analyce,
+                    workflow.out.controlsamples
+                  ).match() }
+            )
+        }
+    }
+
+    test("no samples -> whole project downloaded and reported") {
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = "TEST_PROJECT"
+                input[1] = "${projectDir}/tests/basespace_mock/"
+                input[2] = "personal"
+                input[3] = []
+                input[4] = false
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.reads.collect { it[0].id }.sort() == ['SAMPLE1', 'SAMPLE10', 'SAMPLE2'] },
+                { assert path(workflow.out.samples2analyce[0]).readLines().sort() == ['SAMPLE1', 'SAMPLE10', 'SAMPLE2'] },
+                { assert snapshot(
+                    workflow.out.reads
+                        .collect { meta, reads -> [ meta, reads.collect { file(it).name } ] }
+                        .sort { it[0].id },
+                    workflow.out.samples2analyce,
+                    workflow.out.controlsamples
+                  ).match() }
+            )
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+            workflow {
+                """
+                input[0] = "TEST_PROJECT"
+                input[1] = ""
+                input[2] = "FJD"
+                input[3] = []
+                input[4] = false
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                // the BS_CHECK stub lists 3 control samples
+                { assert workflow.out.reads.size() == 3 },
+                { assert snapshot(
+                    workflow.out.reads
+                        .collect { meta, reads -> [ meta, reads.collect { file(it).name } ] }
+                        .sort { it[0].id },
+                    workflow.out.samples2analyce,
+                    workflow.out.controlsamples
+                  ).match() }
+            )
+        }
+    }
+}

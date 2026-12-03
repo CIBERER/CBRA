@@ -1,0 +1,81 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "basespace_check"
+description: |
+  Checks a BaseSpace project before downloading (port of PARROT-FJD BS_CHECK_GUR).
+  Lists the projects of the BaseSpace working group and checks that the given project exists,
+  gets all the biosamples of the project, checks that the requested samples exist (exact match),
+  and gets the datasets (Id,Name) of the last appsession of the project.
+  It decides which samples are downloaded (controlsamples) and which are reported (samples2analyce):
+    - samples given + CNV mode  -> all project samples downloaded (CNV controls), only the given ones reported
+    - samples given, no CNV     -> only the given samples downloaded and reported
+    - no samples                -> all project samples downloaded and reported
+  Every bs call is run as `<baseuser>bs -c <workinggroup> ...`.
+keywords:
+  - basespace
+  - illumina
+  - download
+  - project
+  - samples
+tools:
+  - "bs":
+      description: Illumina BaseSpace Sequence Hub command line interface (BaseSpace CLI)
+      homepage: https://developer.basespace.illumina.com/docs/content/documentation/cli/cli-overview
+
+input:
+  - project:
+      type: string
+      description: BaseSpace project name
+  - baseuser:
+      type: string
+      description: |
+        Prefix of the bs binary, e.g. `/home/user/bin/` (the module runs `<baseuser>bs`).
+        Empty string to use `bs` from the PATH (or from the container).
+  - workinggroup:
+      type: string
+      description: |
+        BaseSpace working group (bs config name), used in every call as `bs -c <workinggroup>`,
+        e.g. `FJD` or `personal`
+  - samples:
+      type: file
+      description: |
+        (Optional) Text file with one sample name per line (samples to report).
+        Pass `[]` to use all the samples of the project.
+      pattern: "*.{txt}"
+  - cnv_mode:
+      type: boolean
+      description: |
+        true when CNV calling (WES) is requested: all project samples are downloaded as controls
+        even if `samples` is given
+
+output:
+  - bsprojects:
+      - "projects.txt":
+          type: file
+          description: Projects available in the BaseSpace working group
+          pattern: "projects.txt"
+  - controlsamples:
+      - "controlsamples.txt":
+          type: file
+          description: Samples to download and map (one per line)
+          pattern: "controlsamples.txt"
+  - samples2analyce:
+      - "samples2analyce.txt":
+          type: file
+          description: Samples whose results are reported (one per line)
+          pattern: "samples2analyce.txt"
+  - datasets:
+      - "datasets.txt":
+          type: file
+          description: BaseSpace datasets (Id,Name) of the last appsession of the project
+          pattern: "datasets.txt"
+  - versions:
+      - "versions.yml":
+          type: file
+          description: File containing software versions
+          pattern: "versions.yml"
+
+authors:
+  - "@guriaregojo"
+maintainers:
+  - "@guriaregojo"

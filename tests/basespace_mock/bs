@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# =====================================================================================
+# MOCK of the Illumina BaseSpace CLI (`bs`) for nf-test. NOT the real bs.
+# Used by the BS_CHECK / BS_COPY / BASESPACE_INPUT tests through:
+#     baseuser = "${projectDir}/tests/basespace_mock/"   ->   <baseuser>bs -c <workinggroup> ...
+#
+# Fake BaseSpace content:
+#   projects     : TEST_PROJECT, TEST_PROJECT_OLD        (to test exact project matching)
+#   biosamples   : SAMPLE10, SAMPLE2, SAMPLE1 (unsorted)  (to test sorting and SAMPLE1 vs SAMPLE10)
+#   appsessions  : 1001 (old), 1002 (last)                (the module must use the LAST one)
+#   datasets 1002: ds1a SAMPLE1_L001, ds1b SAMPLE1_L002, ds2 SAMPLE2, ds10 SAMPLE10
+#
+# Also checks that every call (except --version) starts with "-c <workinggroup>"
+# and that the working group is FJD or personal.
+# =====================================================================================
+set -euo pipefail
+
+if [[ "${1:-}" == "--version" ]]; then
+    echo "bs version: 0.0.0-mock (nf-test)"
+    exit 0
+fi
+
+if [[ "${1:-}" != "-c" || -z "${2:-}" ]]; then
+    echo "mock bs: expected '-c <workinggroup>' as first arguments, got: $*" >&2
+    exit 2
+fi
+wg="$2"; shift 2
+case "$wg" in
+    FJD|personal) ;;
+    *) echo "mock bs: unknown working group '${wg}'" >&2; exit 2 ;;
+esac
+
+# Helper: value of an option given as "--opt=value", "--opt value" or "-o value"
+get_opt () {
+    local name="$1"; shift
+    local prev=""
+    for a in "$@"; do
+        if [[ "$prev" == "$name" ]]; then echo "$a"; return 0; fi
+        if [[ "$a" == "${name}="* ]]; then echo "${a#*=}"; return 0; fi
+        prev="$a"
+    done
+    return 0
+}
+
+dataset_name () {
+    case "$1" in
+        ds1a) echo "SAMPLE1_L001" ;;
+        ds1b) echo "SAMPLE1_L002" ;;
+        ds2)  echo "SAMPLE2" ;;
+        ds10) echo "SAMPLE10" ;;
+        *)    echo "mock bs: unknown dataset '$1'" >&2; exit 3 ;;
+    esac
+}
+
+cmd="${1:-} ${2:-}"
+shift 2 || true
+
+case "$cmd" in
+    "list projects")
+        printf 'Name\nTEST_PROJECT\nTEST_PROJECT_OLD\n'
+        ;;
+
+    "list biosample")
+        project=$(get_opt --project-name "$@")
+        echo "BioSampleName"
+        if [[ "$project" == "TEST_PROJECT" ]]; then
+            printf 'SAMPLE10\nSAMPLE2\nSAMPLE1\n'
+        fi
+        ;;
+
+    "list appsession")
+        printf 'Id\n1001\n1002\n'
+        ;;
+
+    "appsession property")
+        # bs appsession property get -i <id> --property-name=Output.Datasets -f csv -F Id -F Name
+        id=$(get_opt -i "$@")
+        echo "Id,Name"
+        if [[ "$id" == "1002" ]]; then
+            printf 'ds1a,SAMPLE1_L001\nds1b,SAMPLE1_L002\nds2,SAMPLE2\nds10,SAMPLE10\n'
+        else
+            printf 'old1,OLD_SAMPLE\n'
+        fi
+        ;;
+
+    "download dataset")
+        # bs download dataset -i <id> --extension=fastq.gz   -> files in the current folder (as BS_COPY expects)
+        id=$(get_opt -i "$@")
+        name=$(dataset_name "$id")
+        for r in R1 R2; do
+            # one read per file; the header carries the dataset id so the tests can check the lane merge
+            printf '@%s_%s\nACGT\n+\nIIII\n' "$id" "$r" | gzip > "${name}_${r}_001.fastq.gz"
+        done
+        ;;
+
+    *)
+        echo "mock bs: unsupported command: ${cmd} $*" >&2
+        exit 2
+        ;;
+esac
