@@ -12,6 +12,7 @@ This pipeline is developed using Nextflow, a workflow management system that ena
 
 The pipeline can perform the following steps:
 
+- **Download from BaseSpace** (`--basespace_project`, optional): the FASTQ files are downloaded directly from an Illumina BaseSpace project instead of using a samplesheet. More information [here](docs/download_samples_basespace.md).
 - **Mapping** (`mapping = true`) of the reads to reference (BWA-MEM) 
 - Process BAM file (`GATK MarkDuplicates`, `GATK BaseRecalibrator` and `GATK ApplyBQSR`)
 - **Single Nucleotide Variant (SNVs) calling** (`variant_calling = true`) with the following tools:
@@ -97,6 +98,19 @@ nextflow run CBRA/main.nf \
    --input samplesheet.csv \
    --outdir <OUTDIR>
 ```
+Alternatively, the FASTQ files can be downloaded directly from a BaseSpace project, without a samplesheet:
+
+```
+nextflow run CBRA/main.nf \
+   -profile <docker/singularity/.../institute> \
+   --basespace_project <PROJECT> \
+   --basespace_workinggroup <WORKINGGROUP> \
+   --baseuser <PATH_TO_BS_FOLDER>/ \
+   --mapping \
+   --outdir <OUTDIR>
+```
+
+`--baseuser` is the folder where the BaseSpace CLI (`bs`) is installed, ending with `/` (e.g. `/home/user/bin/`). It can be omitted if `bs` is in the `PATH`. See the [BaseSpace download](docs/download_samples_basespace.md) documentation for the requirements and options.
 
 For more details and further functionality, please refer to the [usage](docs/usage.md) documentation.
 
