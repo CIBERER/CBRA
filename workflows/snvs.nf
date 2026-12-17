@@ -80,6 +80,7 @@ include { SNV_ANNOTATION } from '../subworkflows/local/snv_annotation'
 include { SV_CALLING } from '../subworkflows/local/sv_calling'
 include { GATK_TRIO_VCF } from '../subworkflows/local/gatk_trio_vcf'
 include { CNVS_CALLING } from '../subworkflows/local/cnvs_calling'
+include { BEAGLE } from '../subworkflows/local/beagle_phasing'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -109,6 +110,9 @@ include { EXPANSIONHUNTER } from '../modules/nf-core/expansionhunter/main'
 include { MOSDEPTH } from '../modules/nf-core/mosdepth/main'
 
 include { DECOMPRESS_MOSDEPTH_QUANTIZED } from '../modules/local/decompress_mostdepth_quantized/main'
+
+include { ADD_PHASED_GT_TO_TSV } from '../modules/local/add_phased_gt_to_tsv/main'
+
 
 
 /*
@@ -405,7 +409,57 @@ workflow SNVS {
             ch_extra_files_pvm
         )
         ch_versions = ch_versions.mix(SNV_ANNOTATION.out.versions)
+
+
+    // BEAGLE.
+    if (params.beagle_refpanel) {
+
+        def refpanel = file(params.beagle_refpanel)
+
+        // The user provides a folder (get all its files).
+        if (refpanel.isDirectory()) {
+            ch_refpanel_files = Channel.fromPath("${params.beagle_refpanel}/*", checkIfExists: true)
+        
+        } else {
+
+            // The user provides one complete VCF file.
+            ch_refpanel_files = Channel.fromPath(params.beagle_refpanel, checkIfExists: true)
+        }
+        
+    } else {
+
+        // No refpanel provided.
+        ch_refpanel_files = Channel.empty()
     }
+    
+
+	BEAGLE (vcf_file, ch_refpanel_files)
+
+	ch_versions = ch_versions.mix(BEAGLE.out.versions)
+
+	// Group the phased VCFs into a single list. 
+	BEAGLE.out.vcf
+		.map { meta, vcf ->
+			tuple(meta.id, vcf)
+		}
+		.groupTuple()
+		.set { ch_phased_vcfs }
+
+
+	// Match the annotation TSV with the phased VCF list.
+	SNV_ANNOTATION.out.tsv
+	    .map { meta, tsv ->
+			tuple(meta.id, meta, tsv)
+		}
+		.join(ch_phased_vcfs)
+        .map { id, meta, tsv, vcfs ->
+            tuple(meta, tsv, vcfs)
+        }
+        .set { ch_add_phased_gt_input}
+
+	// Extract the phased genotypes and add them to the annotation TSV.
+	ADD_PHASED_GT_TO_TSV(ch_add_phased_gt_input)
+}
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     //  STRUCTURAL VARIANTS / CNVs
