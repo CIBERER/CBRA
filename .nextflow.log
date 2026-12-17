@@ -1,0 +1,490 @@
+Dec-17 10:38:09.391 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.nf -profile singularity -resume -w /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work --input /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/test_000859.csv --outdir /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/test_refpanel_17dec --beagle_refpanel /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/refpanel --ngs_type wes --fasta /mnt/tblab/irene/PHASING_VAR/reference_genome/hg38.fa --fai /mnt/tblab/irene/PHASING_VAR/reference_genome/hg38.fa.fai --mapping false --variant_calling false --annotation true --cnvs false --svs false
+Dec-17 10:38:09.539 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.2
+Dec-17 10:38:09.565 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/home/irene/.nextflow/plugins; core-plugins: nf-amazon@3.4.2,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.3,nf-wave@1.16.1
+Dec-17 10:38:09.589 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Dec-17 10:38:09.590 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Dec-17 10:38:09.594 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Dec-17 10:38:09.613 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Dec-17 10:38:09.736 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Dec-17 10:38:09.768 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /mnt/tblab/irene/PHASING_VAR/CBRA/nextflow.config
+Dec-17 10:38:09.771 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /mnt/tblab/irene/PHASING_VAR/CBRA/nextflow.config
+Dec-17 10:38:09.800 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `singularity`
+Dec-17 10:38:11.931 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [bih, cfc_dev, uzl_omics, ifb_core, embl_hd, mcw_rcc, denbi_qbic, alice, mjolnir_globe, uppmax, giga, verily_workbench, incliva, ilifu, ki_luria, uge, icr_alma, rosalind_uge, lugh, mccleary, test_trio, unibe_ibu, vai, czbiohub_aws, jax, roslin, iris, tes, unc_longleaf, tigem, tubingen_apg, apollo, ipop_up, vsc_calcua, pdc_kth, saga_sigma2, ceci_nic5, ccga_cau, humantechnopole, stjude, daisybio, eddie, medair, biowulf, mahuika, apptainer, bi, bigpurple, adcra, cedars, pawsey_setonix, vsc_kul_uhasselt, purdue_gautschi, rki, ucl_myriad, test_cnvs, charliecloud, fred_hutch, seattlechildrens, ceres, purdue_negishi, munin, arm, rosalind, hasta, cfc, uzh, shu_bmrc, ebi_codon_slurm, ebc, ccga_dx, crick, ku_sund_danhead, marvin, lrz_cm4, purdue_bell, biohpc_gen, shifter, kelvin2, mana, mamba, york_viking, unc_lccc, wehi, awsbatch, arcc, ceci_dragon2, imperial, maestro, cannon, genotoul, nci_gadi, charite, abims, eva_grace, janelia, nu_genomics, googlebatch, oist, sahmri, snellius, kaust, alliance_canada, mpcdf, leicester, vsc_ugent, create, sage, cambridge, full_analysis_wgs, jex, podman, ebi_codon, cheaha, xanadu, nyu_hpc, test, marjorie, palmetto, computerome, ucd_sonic, seg_globe, mssm, sanger, dkfz, bluebear, pasteur, vt_arc, einstein, ethz_euler, m3c, test_full, imb, ucl_cscluster, tuos_stanage, azurebatch, seadragon, crukmi, csiro_petrichor, naiss, qmul_apocrita, docker, engaging, gis, hypatia, psmn, eva, unity, cropdiversityhpc, nygc, fgcz, full_analysis_wes, conda, crg, singularity, mpcdf_viper, dirac, self_hosted_runner, tufts, uw_hyak_pedslabs, binac2, hki_genie, debug, genouest, cbe, unsw_katana, utd_juno, hazel, phoenix, gitpod, seawulf, uod_hpc, fub_curta, lovelace, uct_hpc, fsu_draco]
+Dec-17 10:38:11.981 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins declared=[nf-schema@2.4.2]
+Dec-17 10:38:11.982 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Dec-17 10:38:11.982 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[nf-schema@2.4.2]
+Dec-17 10:38:12.249 [main] DEBUG n.plugin.HttpPluginRepository - Registry request: https://registry.nextflow.io/api/v1/plugins/dependencies?plugins=nf-schema%402.4.2&nextflowVersion=25.10.2
+- code: 200
+- body: {"plugins":[{"id":"nf-schema","releases":[{"version":"2.4.2","url":"https://registry.nextflow.io/api/v1/plugins/nf-schema/2.4.2/download/nf-schema-2.4.2.zip","date":"2025-05-06T07:59:38.755933Z","sha512sum":"0a7f91b7abdfaa46a17c911a96f1d165bd2a29189bedef108c86e225fc1cb71dcddba83bb10db4db87701336eeaf04b3bd1cce930054f3e3e8eb5821f9ccb0d7","requires":">=24.10.0","dependsOn":[],"status":"PUBLISHED"}],"projectUrl":"https://github.com/nextflow-io/nf-schema","provider":"nextflow-io"}]}
+Dec-17 10:38:12.301 [main] DEBUG nextflow.plugin.PluginUpdater - Installing plugin nf-schema version: 2.4.2
+Dec-17 10:38:12.318 [main] INFO  org.pf4j.AbstractPluginManager - Plugin 'nf-schema@2.4.2' resolved
+Dec-17 10:38:12.319 [main] INFO  org.pf4j.AbstractPluginManager - Start plugin 'nf-schema@2.4.2'
+Dec-17 10:38:12.327 [main] DEBUG nextflow.plugin.BasePlugin - Plugin started nf-schema@2.4.2
+Dec-17 10:38:12.334 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /home/irene/.nextflow/secrets/store.json
+Dec-17 10:38:12.337 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@3271ec2a] - activable => nextflow.secret.LocalSecretsProvider@3271ec2a
+Dec-17 10:38:12.338 [main] DEBUG nextflow.cli.CmdRun - Enabling module binaries
+Dec-17 10:38:12.338 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declaration
+Dec-17 10:38:12.358 [main] DEBUG nextflow.cli.CmdRun - Launching `main.nf` [curious_agnesi] DSL2 - revision: 672b470dbb
+Dec-17 10:38:12.419 [main] DEBUG nextflow.Session - Session UUID: 7e1d39d2-0cfa-4e8d-abea-5e5eccacb2a3
+Dec-17 10:38:12.419 [main] DEBUG nextflow.Session - Run name: curious_agnesi
+Dec-17 10:38:12.420 [main] DEBUG nextflow.Session - Executor pool size: 24
+Dec-17 10:38:12.428 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Dec-17 10:38:12.433 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=72; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Dec-17 10:38:12.455 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.10.2 build 10555
+  Created: 28-11-2025 19:24 UTC 
+  System: Linux 5.4.0-216-generic
+  Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 21.0.11+10-b1163.116
+  Encoding: UTF-8 (UTF-8)
+  Process: 372488@tblabserver [172.16.16.31]
+  CPUs: 24 - Mem: 156.7 GB (881.4 MB) - Swap: 0 (0)
+Dec-17 10:38:12.486 [main] DEBUG nextflow.Session - Work-dir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work [ext2/ext3]
+Dec-17 10:38:12.515 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Dec-17 10:38:12.526 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Dec-17 10:38:12.529 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Dec-17 10:38:12.550 [main] DEBUG nextflow.Session - Observer factory: ValidationObserverFactory
+Dec-17 10:38:12.587 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Dec-17 10:38:12.598 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 25; maxThreads: 1000
+Dec-17 10:38:12.985 [main] DEBUG nextflow.Session - Session start
+Dec-17 10:38:12.997 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow started -- trace file: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/test_refpanel_17dec/pipeline_info/execution_trace_2026-12-17_10-38-11.txt
+Dec-17 10:38:13.003 [main] DEBUG nextflow.Session - Using default localLib path: /mnt/tblab/irene/PHASING_VAR/CBRA/lib
+Dec-17 10:38:13.007 [main] DEBUG nextflow.Session - Adding to the classpath library: /mnt/tblab/irene/PHASING_VAR/CBRA/lib
+Dec-17 10:38:13.622 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Dec-17 10:38:13.632 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [validateParameters:validateParameters]; plugin Id: nf-schema
+Dec-17 10:38:13.644 [main] DEBUG n.validation.config.ValidationConfig - Added the following parameters to the ignored parameters: [genomes, igenomes_base]
+Dec-17 10:38:13.664 [main] DEBUG n.v.parameters.ParameterValidator - Starting parameters validation
+Dec-17 10:38:14.614 [main] WARN  n.v.parameters.ParameterValidator - The following invalid input values have been detected:
+
+* --beagle_refpanel: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/refpanel
+
+
+Dec-17 10:38:14.618 [main] DEBUG n.v.parameters.ParameterValidator - Finishing parameters validation
+Dec-17 10:38:15.424 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [paramsSummaryLog:paramsSummaryLog, paramsSummaryMap:paramsSummaryMap]; plugin Id: nf-schema
+Dec-17 10:38:15.474 [main] INFO  nextflow.Nextflow - 
+
+-[2m----------------------------------------------------[0m-
+[0;35m  CIBERER/CBRA v1.0.0[0m
+-[2m----------------------------------------------------[0m-
+[1mInput/output options[0m
+  [0;34minput          : [0;32m/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/test_000859.csv[0m
+  [0;34moutdir         : [0;32m/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/test_refpanel_17dec[0m
+
+[1mWorkflow options[0m
+  [0;34mngs_type       : [0;32mwes[0m
+  [0;34mannotation     : [0;32mtrue[0m
+
+[1mReference genome options[0m
+  [0;34mfasta          : [0;32m/mnt/tblab/irene/PHASING_VAR/reference_genome/hg38.fa[0m
+  [0;34mfai            : [0;32m/mnt/tblab/irene/PHASING_VAR/reference_genome/hg38.fa.fai[0m
+
+[1mCore Nextflow options[0m
+  [0;34mrunName        : [0;32mcurious_agnesi[0m
+  [0;34mcontainerEngine: [0;32msingularity[0m
+  [0;34mlaunchDir      : [0;32m/mnt/tblab/irene/PHASING_VAR/CBRA[0m
+  [0;34mworkDir        : [0;32m/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work[0m
+  [0;34mprojectDir     : [0;32m/mnt/tblab/irene/PHASING_VAR/CBRA[0m
+  [0;34muserName       : [0;32mirene[0m
+  [0;34mprofile        : [0;32msingularity[0m
+  [0;34mconfigFiles    : [0;32m/mnt/tblab/irene/PHASING_VAR/CBRA/nextflow.config[0m
+
+!! Only displaying parameters that differ from the pipeline defaults !!
+-[2m----------------------------------------------------[0m-
+If you use CIBERER/CBRA for your analysis please cite:
+
+* The nf-core framework
+  https://doi.org/10.1038/s41587-020-0439-x
+
+* Software dependencies
+  https://github.com/CIBERER/CBRA/blob/master/CITATIONS.md
+
+Dec-17 10:38:15.734 [main] DEBUG nextflow.script.IncludeDef - Loading included plugin extensions with names: [samplesheetToList:samplesheetToList]; plugin Id: nf-schema
+Dec-17 10:38:24.627 [main] WARN  nextflow.script.ScriptBinding - Access to undefined parameter `extra_files_pvm` -- Initialise it to a default value eg. `params.extra_files_pvm = some_value`
+Dec-17 10:38:24.633 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NF_CBRA_SNVS:SNVS:ENSEMBLVEP_DOWNLOAD
+Dec-17 10:38:24.636 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:ENSEMBLVEP_DOWNLOAD` matches process NF_CBRA_SNVS:SNVS:ENSEMBLVEP_DOWNLOAD
+Dec-17 10:38:24.646 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.646 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.655 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Dec-17 10:38:24.662 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=24; memory=156.7 GB; capacity=24; pollInterval=100ms; dumpInterval=5m
+Dec-17 10:38:24.664 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Dec-17 10:38:24.682 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:ENSEMBLVEP_DOWNLOAD': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.718 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FORMAT2INFO
+Dec-17 10:38:24.726 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.726 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.727 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FORMAT2INFO': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.733 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:AUTOMAP
+Dec-17 10:38:24.739 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.739 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.740 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:AUTOMAP': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.745 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:TABIX_TABIX
+Dec-17 10:38:24.749 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.749 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.750 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:TABIX_TABIX': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.771 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP
+Dec-17 10:38:24.773 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*SNV_ANNOTATION:ENSEMBLVEP_VEP` matches process NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP
+Dec-17 10:38:24.776 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.776 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.777 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.785 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_low` matches labels `process_low` for process with name NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FILTER_MAF
+Dec-17 10:38:24.789 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.789 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.790 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FILTER_MAF': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.801 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_high` matches labels `process_high` for process with name NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:POSTVEP
+Dec-17 10:38:24.803 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*SNV_ANNOTATION:POSTVEP` matches process NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:POSTVEP
+Dec-17 10:38:24.805 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.806 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.806 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:POSTVEP': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.838 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL
+Dec-17 10:38:24.844 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.844 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.845 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.874 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_high` matches labels `process_high` for process with name NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE
+Dec-17 10:38:24.876 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*BEAGLE:BEAGLE5_BEAGLE` matches process NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE
+Dec-17 10:38:24.879 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.879 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.880 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.886 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX
+Dec-17 10:38:24.888 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:.*BEAGLE:TABIX_TABIX` matches process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX
+Dec-17 10:38:24.891 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.891 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.892 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX': maxForks=0; fair=false; array=0
+Dec-17 10:38:24.909 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:ADD_PHASED_GT_TO_TSV
+Dec-17 10:38:24.910 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:ADD_PHASED_GT_TO_TSV` matches process NF_CBRA_SNVS:SNVS:ADD_PHASED_GT_TO_TSV
+Dec-17 10:38:24.913 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:24.913 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:24.914 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:ADD_PHASED_GT_TO_TSV': maxForks=0; fair=false; array=0
+Dec-17 10:38:25.005 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:CUSTOM_DUMPSOFTWAREVERSIONS
+Dec-17 10:38:25.006 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:CUSTOM_DUMPSOFTWAREVERSIONS` matches process NF_CBRA_SNVS:SNVS:CUSTOM_DUMPSOFTWAREVERSIONS
+Dec-17 10:38:25.013 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:25.013 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:25.014 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:CUSTOM_DUMPSOFTWAREVERSIONS': maxForks=0; fair=false; array=0
+Dec-17 10:38:25.215 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withLabel:process_single` matches labels `process_single` for process with name NF_CBRA_SNVS:SNVS:MULTIQC
+Dec-17 10:38:25.216 [main] DEBUG n.script.dsl.ProcessConfigBuilder - Config settings `withName:MULTIQC` matches process NF_CBRA_SNVS:SNVS:MULTIQC
+Dec-17 10:38:25.219 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: null
+Dec-17 10:38:25.219 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Dec-17 10:38:25.220 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'NF_CBRA_SNVS:SNVS:MULTIQC': maxForks=0; fair=false; array=0
+Dec-17 10:38:25.225 [main] DEBUG nextflow.Session - Config process names validation disabled as requested
+Dec-17 10:38:25.228 [main] DEBUG nextflow.Session - Igniting dataflow network (44)
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:ENSEMBLVEP_DOWNLOAD
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FORMAT2INFO
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:AUTOMAP
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:TABIX_TABIX
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FILTER_MAF
+Dec-17 10:38:25.234 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:POSTVEP
+Dec-17 10:38:25.235 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL
+Dec-17 10:38:25.235 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE
+Dec-17 10:38:25.235 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX
+Dec-17 10:38:25.235 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:ADD_PHASED_GT_TO_TSV
+Dec-17 10:38:25.235 [PathVisitor-2] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/refpanel/; pattern: *; options: [checkIfExists:true]
+Dec-17 10:38:25.235 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /mnt/tblab/irene/PHASING_VAR/CBRA/assets/genetic_maps/; pattern: *.map; options: [:]
+Dec-17 10:38:25.235 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:CUSTOM_DUMPSOFTWAREVERSIONS
+Dec-17 10:38:25.235 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > NF_CBRA_SNVS:SNVS:MULTIQC
+Dec-17 10:38:25.239 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_5eef32361e0c008a: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/gatk4/variantannotator/main.nf
+  Script_7dca2bbab4efbc82: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/input_check.nf
+  Script_4efc9a002b80d19d: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/picard/sortsam/main.nf
+  Script_b4f23f7a20872217: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/mergebamalignment/main.nf
+  Script_10ca9999bb7eb1a4: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/snv_annotation/main.nf
+  Script_f88c6a07c7d4897f: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/exomedepth/main.nf
+  Script_535aefa832643993: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/prepare_refpanel/main.nf
+  Script_37fa8f86874e2d1d: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/convading/main.nf
+  Script_2055498ae55e3b85: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/deepvariant/postprocessvariants/main.nf
+  Script_ba6c698b1b7e2927: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/consensus_genotype/main.nf
+  Script_b80c4df78f0deabe: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/filter_maf/main.nf
+  Script_c1528e4b3bfa1c2f: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/deep_variant_vcf/main.nf
+  Script_7788da825e74eba8: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/postvep/main.nf
+  Script_c5b911542830b992: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/decompress_mostdepth_quantized/main.nf
+  Script_815a20b996d299b8: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/expansionhunter/main.nf
+  Script_0f36a442c43f7a86: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/haplotypecaller/main.nf
+  Script_76ad013b3e7baed3: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/beagle_phasing/main.nf
+  Script_d8e65b113c3b6186: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/bwa/index/main.nf
+  Script_2746c98326d70cc6: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/mapping/main.nf
+  Script_5c9d9134e8638a1d: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/vcf_merge_variantcallers/main.nf
+  Script_d888f676e3a6afc9: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/add_vaf_trio/main.nf
+  Script_63d94c99b9f2be33: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/samtools/index/main.nf
+  Script_1de5371e092fc689: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/panelcmops/main.nf
+  Script_1e6e794c6256d15b: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/applybqsr/main.nf
+  Script_36d1615cbe32916d: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/samtools/sort/main.nf
+  Script_889f56729c972eac: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/bcftools/sort/main.nf
+  Script_0b3aa1b1f497e474: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/genotypegvcfs/main.nf
+  Script_814ea5d02a3cb80c: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/automap/main.nf
+  Script_331ff658d0daa8b5: /mnt/tblab/irene/PHASING_VAR/CBRA/workflows/snvs.nf
+  Script_70b1689ab1997ed3: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/postannotsv/main.nf
+  Script_17cdf5a389416c13: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/beagle5/beagle/main.nf
+  Script_1e06434ac317a579: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/genomicsdbimport/main.nf
+  Script_659be6025fc4a404: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/filter_proband_ref/main.nf
+  Script_44648e124b7acba2: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/bcftools/filter/main.nf
+  Script_038f956562b99a24: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/create_sample_info/main.nf
+  Script_1b71fcca20bb177b: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/ensemblvep/vep/main.nf
+  Script_d7da8bfb7c328c8e: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/add_phased_gt_to_tsv/main.nf
+  Script_46675c8d45c0634f: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/sv_calling/main.nf
+  Script_173cfd9819239963: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/format2info/main.nf
+  Script_92462688afd24cc2: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/cnvs_bed_filter/main.nf
+  Script_4fb416bbfc4dc16a: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/glowgenes/main.nf
+  Script_108e218b1e6f5511: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/splitmultiallelic/main.nf
+  Script_f6a8e8c4f8cfc1ad: /mnt/tblab/irene/PHASING_VAR/CBRA/main.nf
+  Script_8b2465ff8992df5c: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/manta/germline/main.nf
+  Script_16313191b8583aac: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/gatk_vcf/main.nf
+  Script_e646cef6308fa265: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/bcftools_query_stats/main.nf
+  Script_dc99089eb637acee: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/cnvs_result_mixer/main.nf
+  Script_81deb1f02468c3d9: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/dragen_vcf/main.nf
+  Script_9d9d8c89d9921980: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/calibratedragstrmodel/main.nf
+  Script_2e965d9ef38485d0: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/mergevcfs/main.nf
+  Script_6e8908c0f74fecba: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/deepvariant/callvariants/main.nf
+  Script_79e533d048bf7beb: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/bcftools/merge/main.nf
+  Script_50a37d59281f26e1: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4spark/markduplicates/main.nf
+  Script_71add437d9e6d9eb: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/multiqc/main.nf
+  Script_e283971a1dce4bf2: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/cnvs_calling/main.nf
+  Script_4ba798786ecd6418: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/fastqc/main.nf
+  Script_c7ac4d9476aa2ba2: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/baserecalibrator/main.nf
+  Script_adfb0be8302497c1: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/annotsv/annotsv/main.nf
+  Script_76d7c7c26a1e7073: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/selectvariants/main.nf
+  Script_ad258e03fe211798: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/custom/dumpsoftwareversions/main.nf
+  Script_1581eedd2e6cfa4d: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/get_vcf_callers_info/main.nf
+  Script_6630dd73aedd8b51: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/ensemblvep/download/main.nf
+  Script_5d6b9edc77021dad: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/variantfiltration/main.nf
+  Script_b45bd8246baa8ab5: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/download_refpanel/main.nf
+  Script_08db9c81be45f2ac: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/fastqtosam/main.nf
+  Script_28f941a95f1d6b78: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/tabix/tabix/main.nf
+  Script_04b7eb1722e89466: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/mosdepth/main.nf
+  Script_0efe1bd11f3c1ecf: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/bwa/mem/main.nf
+  Script_4e1589cd692a8832: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/local/gatk_trio_vcf/main.nf
+  Script_56863e572e0ae572: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/picard/createsequencedictionary/main.nf
+  Script_c06a5b105cf68c37: /mnt/tblab/irene/PHASING_VAR/CBRA/subworkflows/nf-core/deepvariant/main.nf
+  Script_2ce32dbe71bad935: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/gatk4/composestrtablefile/main.nf
+  Script_202b8363b74108ca: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/annotsv/installannotations/main.nf
+  Script_4ea3aa0afa5ec7cb: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/nf-core/deepvariant/makeexamples/main.nf
+  Script_5ce933807d1f2202: /mnt/tblab/irene/PHASING_VAR/CBRA/modules/local/gatk4/calculategenotypeposteriors/main.nf
+Dec-17 10:38:25.239 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Dec-17 10:38:25.239 [main] DEBUG nextflow.Session - Session await
+Dec-17 10:38:25.319 [Actor Thread 4] DEBUG nextflow.sort.BigSort - Sort completed -- entries: 1; slices: 1; internal sort time: 0.001 s; external sort time: 0.013 s; total time: 0.014 s
+Dec-17 10:38:25.319 [Actor Thread 19] DEBUG nextflow.sort.BigSort - Sort completed -- entries: 1; slices: 1; internal sort time: 0.001 s; external sort time: 0.013 s; total time: 0.014 s
+Dec-17 10:38:25.382 [Actor Thread 19] DEBUG nextflow.file.FileCollector - >> temp file exists? false
+Dec-17 10:38:25.382 [Actor Thread 4] DEBUG nextflow.file.FileCollector - >> temp file exists? false
+Dec-17 10:38:25.384 [Actor Thread 19] DEBUG nextflow.file.FileCollector - Missed collect-file cache -- cause: java.nio.file.NoSuchFileException: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/collect-file/4db0849feb99fa17cc1463680c5ac307
+Dec-17 10:38:25.384 [Actor Thread 4] DEBUG nextflow.file.FileCollector - Missed collect-file cache -- cause: java.nio.file.NoSuchFileException: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/collect-file/7dba849410bd2e140deeeee8a4287a56
+Dec-17 10:38:25.387 [Actor Thread 9] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=docker://docker.io/yolandabq/automap:1; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/docker.io-yolandabq-automap-1.img
+Dec-17 10:38:25.387 [Actor Thread 10] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=https://depot.galaxyproject.org/singularity/ensembl-vep:113.0--pl5321h2a3209d_0; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/depot.galaxyproject.org-singularity-ensembl-vep-113.0--pl5321h2a3209d_0.img
+Dec-17 10:38:25.387 [Actor Thread 11] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=docker://quay.io/biocontainers/bcftools:1.20--h8b25389_0; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/quay.io-biocontainers-bcftools-1.20--h8b25389_0.img
+Dec-17 10:38:25.387 [Actor Thread 6] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=https://depot.galaxyproject.org/singularity/bcftools:1.20--h8b25389_0; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/depot.galaxyproject.org-singularity-bcftools-1.20--h8b25389_0.img
+Dec-17 10:38:25.394 [Actor Thread 4] DEBUG nextflow.file.FileCollector - Saved collect-files list to: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/collect-file/7dba849410bd2e140deeeee8a4287a56
+Dec-17 10:38:25.394 [Actor Thread 19] DEBUG nextflow.file.FileCollector - Saved collect-files list to: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/collect-file/4db0849feb99fa17cc1463680c5ac307
+Dec-17 10:38:25.404 [Actor Thread 19] DEBUG nextflow.file.FileCollector - Deleting file collector temp dir: /tmp/nxf-12062928811723422906
+Dec-17 10:38:25.404 [Actor Thread 4] DEBUG nextflow.file.FileCollector - Deleting file collector temp dir: /tmp/nxf-723446685436670819
+Dec-17 10:38:25.490 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 10:38:25.491 [Task submitter] INFO  nextflow.Session - [b8/2fff50] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel)
+Dec-17 10:38:25.565 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [ad/dc9132] Cached process > NF_CBRA_SNVS:SNVS:ENSEMBLVEP_DOWNLOAD (vep_GRCh38)
+Dec-17 10:38:25.565 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [a8/148807] Cached process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FORMAT2INFO (00-0859)
+Dec-17 10:38:25.566 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [c0/d33583] Cached process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:AUTOMAP (00-0859)
+Dec-17 10:38:25.593 [Actor Thread 13] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=https://depot.galaxyproject.org/singularity/htslib:1.20--h5efdd21_2; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/depot.galaxyproject.org-singularity-htslib-1.20--h5efdd21_2.img
+Dec-17 10:38:25.599 [Actor Thread 18] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=72; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Dec-17 10:38:25.677 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [da/b8878f] Cached process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:TABIX_TABIX (00-0859)
+Dec-17 10:38:25.760 [Actor Thread 10] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 10:38:25.828 [Actor Thread 18] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=https://depot.galaxyproject.org/singularity/ensembl-vep:111.0--pl5321h2a3209d_0; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/depot.galaxyproject.org-singularity-ensembl-vep-111.0--pl5321h2a3209d_0.img
+Dec-17 10:38:25.978 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [fd/35b861] Cached process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP (00-0859)
+Dec-17 10:38:25.983 [Actor Thread 4] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP > Skipping output binding because one or more optional files are missing: fileoutparam<0:1>
+Dec-17 10:38:25.984 [Actor Thread 4] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:ENSEMBLVEP_VEP > Skipping output binding because one or more optional files are missing: fileoutparam<2:1>
+Dec-17 10:38:25.989 [Actor Thread 10] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=docker://community.wave.seqera.io/library/htslib_gawk:1fe5bc0e7b4bb666; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/community.wave.seqera.io-library-htslib_gawk-1fe5bc0e7b4bb666.img
+Dec-17 10:38:26.047 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [51/524900] Cached process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:FILTER_MAF (00-0859)
+Dec-17 10:38:26.434 [FileTransfer-1] DEBUG nextflow.file.FilePorter - Local cache found for foreign file https://raw.githubusercontent.com/CIBERER/CBRA/refs/heads/master/modules/local/postvep/resources/usr/bin/postVEP_modification.R at /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/stage-7e1d39d2-0cfa-4e8d-abea-5e5eccacb2a3/39/068283bd04b23260faa5668cdcae73/postVEP_modification.R
+Dec-17 10:38:26.436 [Actor Thread 10] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=docker://docker.io/yolandabq/post_vep:v1; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/docker.io-yolandabq-post_vep-v1.img
+Dec-17 10:38:26.512 [Actor Thread 12] INFO  nextflow.processor.TaskProcessor - [53/6dc920] Cached process > NF_CBRA_SNVS:SNVS:SNV_ANNOTATION:POSTVEP (00-0859)
+Dec-17 10:43:24.811 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor local > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: RUNNING; exit: -; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 10:48:24.901 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor local > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: RUNNING; exit: -; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 10:53:24.938 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor local > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: RUNNING; exit: -; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 10:58:24.965 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor local > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: RUNNING; exit: -; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 11:03:24.971 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor local > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: RUNNING; exit: -; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 11:08:25.029 [Task monitor] DEBUG n.processor.TaskPollingMonitor - !! executor local > tasks to be completed: 1 -- submitted tasks are shown below
+~> TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: RUNNING; exit: -; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 11:09:44.952 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 4; name: NF_CBRA_SNVS:SNVS:BEAGLE:PREPARE_REFPANEL (reference panel); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b8/2fff50ee899896da2675221daec814]
+Dec-17 11:09:44.955 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=72; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Dec-17 11:09:45.136 [Actor Thread 12] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/41/413c96a140d3d7277b01bf0ea4b6e374fa528fada57d65151ca4467fd2910377/data; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/community-cr-prod.seqera.io-docker-registry-v2-blobs-sha256-41-413c96a140d3d7277b01bf0ea4b6e374fa528fada57d65151ca4467fd2910377-data.img
+Dec-17 11:09:45.217 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:09:45.218 [Task submitter] INFO  nextflow.Session - [14/bbdb28] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:09:45.224 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:09:45.225 [Task submitter] INFO  nextflow.Session - [02/7e61fb] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:12.087 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 25; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/02/7e61fb1c2516decd58ba63366c3921]
+Dec-17 11:10:12.096 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:12.097 [Task submitter] INFO  nextflow.Session - [da/c3d7f4] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:13.826 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 24; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/14/bbdb28628e9af9d3aa3f18f6728730]
+Dec-17 11:10:13.840 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:13.840 [Task submitter] INFO  nextflow.Session - [0b/3a7d43] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:23.015 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 22; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/0b/3a7d43ee81fc54736a5af6d3613958]
+Dec-17 11:10:23.024 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:23.028 [Task submitter] INFO  nextflow.Session - [e5/17479c] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:28.236 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 29; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/da/c3d7f4064685e82f06a2697a03a7c8]
+Dec-17 11:10:28.243 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:28.244 [Task submitter] INFO  nextflow.Session - [64/2e9b54] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:40.897 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 12; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/e5/17479c86685709e0cfedeb14b6b48b]
+Dec-17 11:10:40.906 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:40.906 [Task submitter] INFO  nextflow.Session - [09/3d4515] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:41.005 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 14; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/64/2e9b543fbdd08c34ea47d9e6fd3b8e]
+Dec-17 11:10:41.016 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:41.017 [Task submitter] INFO  nextflow.Session - [3b/583b2f] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:54.446 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 18; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/3b/583b2ff3dcec8fe6c15c5111bb754c]
+Dec-17 11:10:54.452 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:54.452 [Task submitter] INFO  nextflow.Session - [88/8600f0] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:10:59.654 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 17; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/09/3d451500c14b07d59bc672bc6b53a2]
+Dec-17 11:10:59.662 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:10:59.668 [Task submitter] INFO  nextflow.Session - [a1/075e20] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:11:09.444 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 10; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/88/8600f0acc6e9ed43d9e5e1bb66fdda]
+Dec-17 11:11:09.453 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:11:09.454 [Task submitter] INFO  nextflow.Session - [c9/fcb196] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:11:10.337 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 21; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/a1/075e20e9eadb3a595deceeda8e014b]
+Dec-17 11:11:10.343 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:11:10.345 [Task submitter] INFO  nextflow.Session - [d2/eb466c] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:11:31.745 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 11; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/d2/eb466c211080dcdd4148e03f164891]
+Dec-17 11:11:31.752 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:11:31.755 [Task submitter] INFO  nextflow.Session - [71/706a54] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:11:36.133 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 20; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/c9/fcb1968b15afe4f74a5814ee650496]
+Dec-17 11:11:36.141 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:11:36.141 [Task submitter] INFO  nextflow.Session - [f5/eff8d7] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:11:49.978 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 30; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/71/706a54110bdc05bae7ce180ca094bb]
+Dec-17 11:11:49.984 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:11:49.984 [Task submitter] INFO  nextflow.Session - [52/3472d3] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:11:53.926 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 16; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/f5/eff8d711d8379fe3d25a442994806d]
+Dec-17 11:11:53.934 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:11:53.936 [Task submitter] INFO  nextflow.Session - [90/68ccab] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:13.502 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 28; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/90/68ccabfcf37538aebeb36622a2cef1]
+Dec-17 11:12:13.507 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:13.508 [Task submitter] INFO  nextflow.Session - [7f/e73397] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:15.690 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 9; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/52/3472d35b985de8e9f92aeb114a6880]
+Dec-17 11:12:15.700 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:15.701 [Task submitter] INFO  nextflow.Session - [55/ada9a0] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:32.219 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 27; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/7f/e7339744e78c74f2b5aeb2ba94e884]
+Dec-17 11:12:32.226 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:32.226 [Task submitter] INFO  nextflow.Session - [9f/e50ab3] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:34.765 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 19; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/55/ada9a04967cba3002af0da782f51e6]
+Dec-17 11:12:34.777 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:34.778 [Task submitter] INFO  nextflow.Session - [34/d7e768] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:44.523 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 13; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/9f/e50ab3cdc7d940af35382636b06ac4]
+Dec-17 11:12:44.532 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:44.533 [Task submitter] INFO  nextflow.Session - [2a/c4f08a] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:53.399 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 26; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/34/d7e768734896c9f914ff30d9d6cfad]
+Dec-17 11:12:53.407 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:53.408 [Task submitter] INFO  nextflow.Session - [2a/b9c816] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859)
+Dec-17 11:12:59.442 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 15; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/2a/c4f08a7cefc719bbab668d094e25c6]
+Dec-17 11:12:59.447 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.448 [Task submitter] INFO  nextflow.Session - [a4/89f3e9] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.452 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.452 [Task submitter] INFO  nextflow.Session - [b1/6452d9] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.456 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.457 [Task submitter] INFO  nextflow.Session - [cc/50df64] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.480 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.481 [Task submitter] INFO  nextflow.Session - [c6/f84e27] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.485 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.485 [Task submitter] INFO  nextflow.Session - [fc/784e80] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.490 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.490 [Task submitter] INFO  nextflow.Session - [6c/20e424] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.500 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.501 [Task submitter] INFO  nextflow.Session - [45/2c7279] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.508 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.508 [Task submitter] INFO  nextflow.Session - [ce/331091] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.513 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.513 [Task submitter] INFO  nextflow.Session - [a3/a63fb2] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.518 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.519 [Task submitter] INFO  nextflow.Session - [b6/cfabb2] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.525 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.525 [Task submitter] INFO  nextflow.Session - [57/6534db] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:12:59.530 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:12:59.531 [Task submitter] INFO  nextflow.Session - [01/ab4ce8] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:01.616 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 35; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/fc/784e806e7350b2ad50f194a6082554]
+Dec-17 11:13:01.620 [TaskFinalizer-3] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:01.620 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:01.620 [Task submitter] INFO  nextflow.Session - [c1/7f5136] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:01.624 [Actor Thread 18] DEBUG nextflow.sort.BigSort - Sort completed -- entries: 5; slices: 1; internal sort time: 0.002 s; external sort time: 0.001 s; total time: 0.003 s
+Dec-17 11:13:01.624 [Actor Thread 18] DEBUG nextflow.file.FileCollector - >> temp file exists? false
+Dec-17 11:13:01.624 [Actor Thread 18] DEBUG nextflow.file.FileCollector - Missed collect-file cache -- cause: java.nio.file.NoSuchFileException: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/collect-file/8836b3672be0e375a6322528b0215d1a
+Dec-17 11:13:01.879 [Actor Thread 18] DEBUG nextflow.file.FileCollector - Saved collect-files list to: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/collect-file/8836b3672be0e375a6322528b0215d1a
+Dec-17 11:13:01.882 [Actor Thread 18] DEBUG nextflow.file.FileCollector - Deleting file collector temp dir: /tmp/nxf-14949726062949038996
+Dec-17 11:13:02.073 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 36; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/6c/20e4246078e06ccfc4e8b944345d7a]
+Dec-17 11:13:02.074 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 39; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/a3/a63fb27b87c6a85e1f65ca5eb093db]
+Dec-17 11:13:02.075 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 40; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b6/cfabb21231a2bedcb3f68deb3b5fd6]
+Dec-17 11:13:02.076 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 31; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/a4/89f3e9ae986453205b7678e97a214e]
+Dec-17 11:13:02.077 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 33; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/cc/50df644bbfd675b3c9eb24606f1b26]
+Dec-17 11:13:02.077 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 37; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/45/2c7279cf759ac4c74f5f610f541109]
+Dec-17 11:13:02.078 [TaskFinalizer-4] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.078 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.078 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 42; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/01/ab4ce892bae540d6cd6368d66cfdc2]
+Dec-17 11:13:02.078 [Task submitter] INFO  nextflow.Session - [af/ba648c] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.079 [TaskFinalizer-6] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.081 [TaskFinalizer-10] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.087 [Actor Thread 18] DEBUG nextflow.container.SingularityCache - Singularity found local store for image=https://depot.galaxyproject.org/singularity/multiqc:1.19--pyhdfd78af_0; path=/mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/singularity/depot.galaxyproject.org-singularity-multiqc-1.19--pyhdfd78af_0.img
+Dec-17 11:13:02.088 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 34; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/c6/f84e274f456337917563bc334c1788]
+Dec-17 11:13:02.088 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 38; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/ce/3310910a78c0da1b91ca23e183ad17]
+Dec-17 11:13:02.088 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 41; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/57/6534db8631da4d1aa893c73047a7ef]
+Dec-17 11:13:02.088 [TaskFinalizer-5] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.090 [TaskFinalizer-9] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.091 [TaskFinalizer-8] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.092 [TaskFinalizer-7] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.095 [TaskFinalizer-10] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.096 [TaskFinalizer-3] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.098 [TaskFinalizer-1] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.105 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 32; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/b1/6452d976d44969fc51ec03d6b718d1]
+Dec-17 11:13:02.107 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.108 [Task submitter] INFO  nextflow.Session - [9c/d5d55b] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.108 [TaskFinalizer-2] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.124 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.126 [Task submitter] INFO  nextflow.Session - [8c/04d6d2] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.138 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.139 [Task submitter] INFO  nextflow.Session - [3e/46aa3c] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.149 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.150 [Task submitter] INFO  nextflow.Session - [53/024333] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.155 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.155 [Task submitter] INFO  nextflow.Session - [90/bd720d] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.160 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.160 [Task submitter] INFO  nextflow.Session - [07/9fcac4] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.168 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.169 [Task submitter] INFO  nextflow.Session - [38/45eee3] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.191 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.193 [Task submitter] INFO  nextflow.Session - [fc/0721c6] Submitted process > NF_CBRA_SNVS:SNVS:CUSTOM_DUMPSOFTWAREVERSIONS (1)
+Dec-17 11:13:02.456 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 43; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/c1/7f5136099c27a4c7ec6c1926384b03]
+Dec-17 11:13:02.462 [TaskFinalizer-9] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.529 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 44; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/af/ba648cba10f66bd0892fff0e16693c]
+Dec-17 11:13:02.532 [TaskFinalizer-8] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.684 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 23; name: NF_CBRA_SNVS:SNVS:BEAGLE:BEAGLE5_BEAGLE (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/2a/b9c816eaa082bc595a1e36e1bb57d0]
+Dec-17 11:13:02.685 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 45; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/9c/d5d55bd69e131b84a13534b2b15f3b]
+Dec-17 11:13:02.688 [TaskFinalizer-5] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.764 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.764 [Task submitter] INFO  nextflow.Session - [e0/2f0fbc] Submitted process > NF_CBRA_SNVS:SNVS:ADD_PHASED_GT_TO_TSV (00-0859)
+Dec-17 11:13:02.770 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:02.771 [Task submitter] INFO  nextflow.Session - [37/39bd22] Submitted process > NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859)
+Dec-17 11:13:02.816 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 49; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/90/bd720dd8503c7c64e95ccc5240ce0c]
+Dec-17 11:13:02.817 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 46; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/8c/04d6d22ed3c1a4010d92ec2ead194e]
+Dec-17 11:13:02.820 [TaskFinalizer-4] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.822 [TaskFinalizer-1] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:02.882 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 47; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/3e/46aa3c9fc6dc29361568aa95e2db41]
+Dec-17 11:13:02.888 [TaskFinalizer-3] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:03.021 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 51; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/38/45eee3f3480507758bac5213029ba9]
+Dec-17 11:13:03.027 [TaskFinalizer-7] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:03.092 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 48; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/53/0243339ab93dd7a2bd3b93edfd4f63]
+Dec-17 11:13:03.100 [TaskFinalizer-10] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:03.230 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 53; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/37/39bd2289b8a5c887eb004b52e260d7]
+Dec-17 11:13:03.239 [TaskFinalizer-2] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:03.240 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 50; name: NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/07/9fcac4377d7de499b4369c696b5e70]
+Dec-17 11:13:03.243 [TaskFinalizer-9] DEBUG nextflow.processor.TaskProcessor - Process NF_CBRA_SNVS:SNVS:BEAGLE:TABIX_TABIX > Skipping output binding because one or more optional files are missing: fileoutparam<1:1>
+Dec-17 11:13:04.189 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 52; name: NF_CBRA_SNVS:SNVS:CUSTOM_DUMPSOFTWAREVERSIONS (1); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/fc/0721c6b9d6ea810f6411d11cc454a5]
+Dec-17 11:13:04.417 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Dec-17 11:13:04.418 [Task submitter] INFO  nextflow.Session - [70/569364] Submitted process > NF_CBRA_SNVS:SNVS:MULTIQC
+Dec-17 11:13:10.992 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 55; name: NF_CBRA_SNVS:SNVS:MULTIQC; status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/70/5693640185977dc85ed525f2613467]
+Dec-17 11:13:14.406 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 54; name: NF_CBRA_SNVS:SNVS:ADD_PHASED_GT_TO_TSV (00-0859); status: COMPLETED; exit: 0; error: -; workDir: /mnt/tblab/irene/PHASING_VAR/PRUEBAS_CBRA/work/e0/2f0fbcb77f4025bdfbdc2ba2a71adb]
+Dec-17 11:13:14.414 [main] DEBUG nextflow.Session - Session await > all processes finished
+Dec-17 11:13:14.507 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Dec-17 11:13:14.508 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Dec-17 11:13:14.514 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'TaskFinalizer' shutdown completed (hard=false)
+Dec-17 11:13:14.553 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'PublishDir' shutdown completed (hard=false)
+Dec-17 11:13:14.586 [main] INFO  nextflow.Nextflow - -[0;35m[CIBERER/CBRA][0;32m Pipeline completed successfully[0m-
+Dec-17 11:13:14.593 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=48; failedCount=0; ignoredCount=0; cachedCount=7; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=1h 46m 51s; failedDuration=0ms; cachedDuration=10h 7m 33s;loadCpus=0; loadMemory=0; peakRunning=13; peakCpus=24; peakMemory=144 GB; ]
+Dec-17 11:13:14.722 [main] DEBUG nextflow.trace.ReportObserver - Workflow completed -- rendering execution report
+Dec-17 11:13:15.428 [main] DEBUG nextflow.trace.TimelineObserver - Workflow completed -- rendering execution timeline
+Dec-17 11:13:15.506 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow completed -- saving trace file
+Dec-17 11:13:15.528 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Dec-17 11:13:15.651 [main] INFO  org.pf4j.AbstractPluginManager - Stop plugin 'nf-schema@2.4.2'
+Dec-17 11:13:15.651 [main] DEBUG nextflow.plugin.BasePlugin - Plugin stopped nf-schema
+Dec-17 11:13:15.652 [main] DEBUG nextflow.util.ThreadPoolManager - Thread pool 'FileTransfer' shutdown completed (hard=false)
+Dec-17 11:13:15.653 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye
