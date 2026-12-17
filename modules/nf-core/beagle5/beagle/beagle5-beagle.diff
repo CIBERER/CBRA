@@ -1,0 +1,33 @@
+Changes in component 'nf-core/beagle5/beagle'
+'modules/nf-core/beagle5/beagle/environment.yml' is unchanged
+Changes in 'beagle5/beagle/main.nf':
+--- modules/nf-core/beagle5/beagle/main.nf
++++ modules/nf-core/beagle5/beagle/main.nf
+@@ -15,7 +15,7 @@
+     output:
+     tuple val(meta), path("*.vcf.gz"), emit: vcf
+     tuple val(meta), path("*.log")   , emit: log
+-    tuple val("${task.process}"), val('beagle'), eval("beagle 2>&1 | sed -n 's/.*version \\([^)]*\\).*/\\1/p'"), topic: versions, emit: versions_beagle
++    path "versions.yml", emit: versions
+ 
+     when:
+     task.ext.when == null || task.ext.when
+@@ -48,6 +48,11 @@
+         ${region_cmd} \\
+         ${excludesamples_command} \\
+         ${excludemarkers_command}
++
++    cat <<-END_VERSIONS > versions.yml
++    "${task.process}":
++        beagle: \$(beagle 2>&1 | head -n1 | sed -rn 's/beagle\\.(.*)\\.jar \\(version (.*)\\)/\\2rev\\1/p')
++    END_VERSIONS
+     """
+ 
+     stub:
+
+'modules/nf-core/beagle5/beagle/meta.yml' is unchanged
+'modules/nf-core/beagle5/beagle/.conda-lock/linux_arm64-bd-91b06b1834ac8be3_1.txt' is unchanged
+'modules/nf-core/beagle5/beagle/.conda-lock/linux_amd64-bd-30bdd31e53923776_1.txt' is unchanged
+'modules/nf-core/beagle5/beagle/tests/main.nf.test' is unchanged
+'modules/nf-core/beagle5/beagle/tests/main.nf.test.snap' is unchanged
+************************************************************
