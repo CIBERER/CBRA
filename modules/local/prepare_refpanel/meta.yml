@@ -1,0 +1,50 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+
+name: "prepare_refpanel"
+description: |
+  Prepares a reference panel for Beagle phasing.
+
+  The module:
+  1. Indexes the input reference VCF using bcftools.
+  2. Splits the VCF into 22 chromosome-specific VCF files.
+  3. Creates a TBI index for each chromosome-specific VCF.
+
+keywords:
+  - reference panel
+  - beagle
+  - bcftools
+
+tools:
+  - bcftools:
+      description: |
+        Tools for manipulating VCF and BCF files.
+      homepage: http://www.htslib.org/
+      documentation: http://www.htslib.org/doc/bcftools.html
+      licence: ["MIT"]
+
+input:
+  - refpanel:
+      type: file
+      description: Compressed reference VCF containing chromosomes 1 to 22.
+      pattern: "*.vcf.gz"
+
+output:
+  - vcfs:
+      - "chr*.vcf.gz":
+          type: file
+          description: Chromosome-specific reference VCF files.
+          pattern: "chr*.vcf.gz"
+
+  - tbis:
+      - "chr*.vcf.gz.tbi":
+          type: file
+          description: TBI indexes for chromosome-specific reference VCFs.
+          pattern: "chr*.vcf.gz.tbi"
+
+authors:
+  - "@irenebretonnn"
+
+maintainers:
+  - "@irenebretonnn"
+  - "@yolandabq"
