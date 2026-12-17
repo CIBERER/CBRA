@@ -118,6 +118,8 @@ For SVs calling (`--svs true`), there are two subworkflows available, depending 
   1. If `--ngs_type wes`, there are three programs available (ExomeDepth, panelcn.MOPS, CoNVaDING). They can be included in the analysis independently with `exomedepth = true`, `panelcmops = true` and `convading = true`. The results from the software used will be merged into a single file, which will be annotated using AnnotSV. It is required to include a BED file containing the sequenced region in the WES (`--intervals`).
   2. If `--ngs_type wgs`, Manta will be run and the result will be annotated using AnnotSV. Manta will analyse each sample separately by default. For joint analysis of small sets of individuals set `manta_joint = true`. More information [here](https://github.com/Illumina/manta/blob/master/docs/userGuide/README.md).
 
+For SNV phasing with Beagle5, users can provide a reference panel using `--beagle_refpanel`. If this parameter is not specified, the pipeline automatically downloads the 1000 Genomes reference panel. 
+
 ### Updating the pipeline
 
 When you run the above command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:
