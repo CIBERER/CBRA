@@ -1,0 +1,46 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+
+name: "download_refpanel"
+description: |
+  Downloads the default 1000 Genomes reference panel for Beagle phasing,
+  including chromosome-specific VCF files and their TBI indexes.
+
+keywords:
+  - 1000 Genomes
+  - reference panel
+  - phasing
+
+
+tools:
+  - wget:
+      description: |
+        Tool for downloading files from web servers.
+      homepage: https://www.gnu.org/software/wget/
+      documentation: https://www.gnu.org/software/wget/manual/
+      licence: ["GPL-3.0-or-later"]
+
+input:
+  - chr:
+      type: integer
+      description: Chromosome number to download (1 to 22).
+
+output:
+  - vcfs:
+      - "*.vcf.gz":
+          type: file
+          description: Downloaded chromosome-specific reference VCF.
+          pattern: "*.vcf.gz"
+
+  - tbis:
+      - "*.vcf.gz.tbi":
+          type: file
+          description: TBI index for the downloaded reference VCF.
+          pattern: "*.vcf.gz.tbi"
+
+authors:
+  - "@irenebretonnn"
+
+maintainers:
+  - "@irenebretonnn"
+  - "@yolandabq"
