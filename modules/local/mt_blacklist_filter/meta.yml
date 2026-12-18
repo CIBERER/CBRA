@@ -1,0 +1,46 @@
+name: "mt_blacklist_filter"
+description: Mask blacklisted chrM sites in a Mutect2 (mitochondria mode) VCF with GATK VariantFiltration --mask (PARROT-FJD FILTER_MUTECT_CALLS_* second step)
+keywords:
+  - mitochondria
+  - chrM
+  - blacklist
+  - variantfiltration
+  - gatk4
+tools:
+  - "gatk4":
+      description: Genome Analysis Toolkit (GATK4)
+      homepage: https://gatk.broadinstitute.org/
+      licence: ["Apache-2.0"]
+input:
+  - meta:
+      type: map
+      description: Groovy Map containing sample information, e.g. [ id:'sample1' ]
+  - vcf:
+      type: file
+      description: Filtered chrM VCF (FilterMutectCalls output)
+      pattern: "*.vcf.gz"
+  - tbi:
+      type: file
+      description: Index of the VCF
+      pattern: "*.vcf.gz.tbi"
+  - blacklist:
+      type: file
+      description: BED file with blacklisted chrM sites
+      pattern: "*.bed"
+  - blacklist_index:
+      type: file
+      description: Optional GATK feature index of the blacklist (built on the fly if empty)
+      pattern: "*.idx"
+output:
+  - vcf:
+      type: file
+      description: VCF with blacklisted sites flagged in FILTER (ext.mask_name, default 'blacklisted_site')
+      pattern: "*.vcf.gz"
+  - tbi:
+      type: file
+      description: Index of the output VCF
+      pattern: "*.vcf.gz.tbi"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"
