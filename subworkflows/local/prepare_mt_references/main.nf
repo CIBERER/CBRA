@@ -10,6 +10,7 @@ include { PICARD_CREATESEQUENCEDICTIONARY as PICARD_CREATESEQUENCEDICTIONARY_MT 
 include { GATK4_SHIFTFASTA as GATK4_SHIFTFASTA_MT                                  } from '../../../modules/nf-core/gatk4/shiftfasta/main'
 include { BWA_INDEX as BWA_INDEX_MT                                                } from '../../../modules/nf-core/bwa/index/main'
 include { BWA_INDEX as BWA_INDEX_MT_SHIFT                                          } from '../../../modules/nf-core/bwa/index/main'
+include { MT_CALLING_INTERVALS                                                    } from '../../../modules/local/mt_calling_intervals/main'
 
 workflow PREPARE_MT_REFERENCES {
     take:
@@ -47,8 +48,7 @@ workflow PREPARE_MT_REFERENCES {
         ch_mt_bwa_index = BWA_INDEX_MT.out.index.collect()
         ch_versions = ch_versions.mix(BWA_INDEX_MT.out.versions)
 
-        // Shifted chrM (control region moved to the middle), shift-back chain and the two
-        // matching calling intervals (one for each reference, together covering all of chrM)
+        // Shifted chrM (control region moved to the middle) and shift-back chain
         GATK4_SHIFTFASTA_MT ( ch_mt_fasta, ch_mt_fai, ch_mt_dict )
         ch_versions = ch_versions.mix(GATK4_SHIFTFASTA_MT.out.versions)
 
@@ -57,11 +57,13 @@ workflow PREPARE_MT_REFERENCES {
         ch_mtshift_dict      = GATK4_SHIFTFASTA_MT.out.dict.collect()
         ch_mtshift_backchain = GATK4_SHIFTFASTA_MT.out.shift_back_chain.collect()
 
-        // the '*.intervals' glob also catches '*.shifted.intervals': keep only the unshifted one
-        ch_mt_intervals = GATK4_SHIFTFASTA_MT.out.intervals
-            .map { _meta, files -> [files].flatten().find { f -> !f.name.endsWith('.shifted.intervals') } }
-        ch_mtshift_intervals = GATK4_SHIFTFASTA_MT.out.shift_intervals
-            .map { _meta, file -> file }
+        // GATK best-practice calling intervals (as PARROT): non-control region on the normal
+        // chrM (576-16024), control region on the shifted chrM; checks chrM is rCRS (16569 bp)
+        MT_CALLING_INTERVALS ( ch_mt_fai )
+        ch_versions = ch_versions.mix(MT_CALLING_INTERVALS.out.versions)
+
+        ch_mt_intervals      = MT_CALLING_INTERVALS.out.intervals.map { _meta, file -> file }
+        ch_mtshift_intervals = MT_CALLING_INTERVALS.out.shift_intervals.map { _meta, file -> file }
 
         BWA_INDEX_MT_SHIFT ( ch_mtshift_fasta )
         ch_mtshift_bwa_index = BWA_INDEX_MT_SHIFT.out.index.collect()
