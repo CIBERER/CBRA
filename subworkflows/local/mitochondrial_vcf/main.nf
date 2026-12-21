@@ -6,6 +6,7 @@
 include { PREPARE_MT_REFERENCES } from '../prepare_mt_references/main'
 include { ALIGN_MITOCHONDRIA    } from '../align_mitochondria/main'
 include { CALL_MT_SNVS          } from '../call_mt_snvs/main'
+include { MT_COVERAGE_AT_EVERY_BASE } from '../../../modules/local/mt_coverage_at_every_base/main'
 
 workflow MITOCHONDRIAL_VCF {
     take:
@@ -60,10 +61,27 @@ workflow MITOCHONDRIAL_VCF {
         )
         ch_versions = ch_versions.mix(CALL_MT_SNVS.out.versions)
 
+        // GATK CoverageAtEveryBase: per-base coverage over all of chrM
+        MT_COVERAGE_AT_EVERY_BASE (
+            ALIGN_MITOCHONDRIA.out.mt_bam_bai
+                .join(ALIGN_MITOCHONDRIA.out.mtshift_bam_bai, failOnMismatch: true, failOnDuplicate: true),
+            PREPARE_MT_REFERENCES.out.mt_fasta,
+            PREPARE_MT_REFERENCES.out.mt_fai,
+            PREPARE_MT_REFERENCES.out.mt_dict,
+            PREPARE_MT_REFERENCES.out.mtshift_fasta,
+            PREPARE_MT_REFERENCES.out.mtshift_fai,
+            PREPARE_MT_REFERENCES.out.mtshift_dict,
+            PREPARE_MT_REFERENCES.out.mt_non_control_interval_list,
+            PREPARE_MT_REFERENCES.out.mtshift_control_interval_list
+        )
+        ch_versions = ch_versions.mix(MT_COVERAGE_AT_EVERY_BASE.out.versions.first())
+
     emit:
         vcf             = CALL_MT_SNVS.out.vcf                 // channel: [ val(meta), path(vcf), path(tbi) ]
         mt_bam_bai      = ALIGN_MITOCHONDRIA.out.mt_bam_bai    // channel: [ val(meta), path(bam), path(bai) ]
         wgs_metrics     = ALIGN_MITOCHONDRIA.out.wgs_metrics   // channel: [ val(meta), path(metrics) ]
+        theoretical_sensitivity = ALIGN_MITOCHONDRIA.out.theoretical_sensitivity // channel: [ val(meta), path(txt) ]
+        per_base_coverage = MT_COVERAGE_AT_EVERY_BASE.out.table // channel: [ val(meta), path(tsv) ]
         markdup_metrics = ALIGN_MITOCHONDRIA.out.markdup_metrics // channel: [ val(meta), path(metrics) ]
         haplocheck      = CALL_MT_SNVS.out.haplocheck          // channel: [ val(meta), path(txt) ]
         contamination   = CALL_MT_SNVS.out.contamination       // channel: [ val(meta), path(tsv) ]

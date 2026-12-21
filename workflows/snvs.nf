@@ -580,6 +580,9 @@ workflow SNVS {
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     if (params.run_mitochondrial) {
+        if (!params.mt_blacklist) {
+            log.warn "run_mitochondrial: no --mt_blacklist given. GATK best practice masks blacklisted chrM sites (Broad blacklist_sites.hg38.chrM.bed); without it those sites are not flagged."
+        }
         // Get BAMs from mapping or from input samplesheet
         if (params.mapping) {
             ch_bam_mt = MAPPING.out.bam

@@ -6,7 +6,7 @@
 include { CONVERT_MT_BAM_TO_FASTQ                                  } from '../convert_mt_bam_to_fastq/main'
 include { ALIGN_MT                                                 } from '../align_mt/main'
 include { ALIGN_MT as ALIGN_MT_SHIFT                               } from '../align_mt/main'
-include { PICARD_COLLECTWGSMETRICS as PICARD_COLLECTWGSMETRICS_MT } from '../../../modules/nf-core/picard/collectwgsmetrics/main'
+include { MT_COLLECTWGSMETRICS                                     } from '../../../modules/local/mt_collectwgsmetrics/main'
 
 workflow ALIGN_MITOCHONDRIA {
     take:
@@ -49,14 +49,15 @@ workflow ALIGN_MITOCHONDRIA {
         )
         ch_versions = ch_versions.mix(ALIGN_MT_SHIFT.out.versions)
 
-        // PARROT: COLLECTWGSMETRICTS on the non-shifted chrM BAM
-        PICARD_COLLECTWGSMETRICS_MT ( ALIGN_MT.out.bam_bai, ch_mt_fasta, ch_mt_fai, [] )
-        ch_versions = ch_versions.mix(PICARD_COLLECTWGSMETRICS_MT.out.versions.first())
+        // GATK CollectWgsMetrics / PARROT COLLECTWGSMETRICTS on the non-shifted chrM BAM
+        MT_COLLECTWGSMETRICS ( ALIGN_MT.out.bam_bai, ch_mt_fasta, ch_mt_fai )
+        ch_versions = ch_versions.mix(MT_COLLECTWGSMETRICS.out.versions.first())
 
     emit:
         mt_bam_bai       = ALIGN_MT.out.bam_bai                    // channel: [ val(meta), path(bam), path(bai) ]
         mtshift_bam_bai  = ALIGN_MT_SHIFT.out.bam_bai              // channel: [ val(meta), path(bam), path(bai) ]
-        wgs_metrics      = PICARD_COLLECTWGSMETRICS_MT.out.metrics // channel: [ val(meta), path(metrics) ]
+        wgs_metrics      = MT_COLLECTWGSMETRICS.out.metrics        // channel: [ val(meta), path(metrics) ]
+        theoretical_sensitivity = MT_COLLECTWGSMETRICS.out.theoretical_sensitivity // channel: [ val(meta), path(txt) ]
         markdup_metrics  = ALIGN_MT.out.markdup_metrics            // channel: [ val(meta), path(metrics) ]
         versions         = ch_versions                             // channel: [ path(versions.yml) ]
 }

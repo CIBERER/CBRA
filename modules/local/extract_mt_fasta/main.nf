@@ -48,7 +48,7 @@ process EXTRACT_MT_FASTA {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        awk: stub
+        samtools: stub
     END_VERSIONS
     """
 }

@@ -59,11 +59,13 @@ workflow PREPARE_MT_REFERENCES {
 
         // GATK best-practice calling intervals (as PARROT): non-control region on the normal
         // chrM (576-16024), control region on the shifted chrM; checks chrM is rCRS (16569 bp)
-        MT_CALLING_INTERVALS ( ch_mt_fai )
+        MT_CALLING_INTERVALS ( ch_mt_fai, ch_mt_dict, ch_mtshift_dict )
         ch_versions = ch_versions.mix(MT_CALLING_INTERVALS.out.versions)
 
         ch_mt_intervals      = MT_CALLING_INTERVALS.out.intervals.map { _meta, file -> file }
         ch_mtshift_intervals = MT_CALLING_INTERVALS.out.shift_intervals.map { _meta, file -> file }
+        ch_mt_non_control_interval_list     = MT_CALLING_INTERVALS.out.non_control_interval_list.map { _meta, file -> file }
+        ch_mtshift_control_interval_list    = MT_CALLING_INTERVALS.out.control_shifted_interval_list.map { _meta, file -> file }
 
         BWA_INDEX_MT_SHIFT ( ch_mtshift_fasta )
         ch_mtshift_bwa_index = BWA_INDEX_MT_SHIFT.out.index.collect()
@@ -81,5 +83,7 @@ workflow PREPARE_MT_REFERENCES {
         mtshift_bwa_index  = ch_mtshift_bwa_index  // channel: [ val(meta), path(index) ]
         mtshift_backchain  = ch_mtshift_backchain  // channel: [ val(meta), path(chain) ]
         mtshift_intervals  = ch_mtshift_intervals  // channel: [ path(intervals) ]
+        mt_non_control_interval_list  = ch_mt_non_control_interval_list   // channel: [ path(interval_list) ]
+        mtshift_control_interval_list = ch_mtshift_control_interval_list  // channel: [ path(interval_list) ]
         versions           = ch_versions           // channel: [ path(versions.yml) ]
 }

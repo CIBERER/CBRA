@@ -2,7 +2,9 @@
 // Call chrM SNVs/indels with Mutect2 (mitochondria mode) following PARROT / GATK best-practice order:
 //   Mutect2 (normal + shifted) -> lift shifted calls back -> merge VCFs + merge stats
 //   -> FilterMutectCalls + blacklist -> split multiallelics + PASS only -> Haplocheck
-//   -> FilterMutectCalls with contamination estimate + blacklist -> split multiallelics (final)
+//   -> FilterMutectCalls (on the step-3 output) with contamination estimate + blacklist
+//   -> split multiallelics (final)
+// Same steps, order and arguments as GATK's MitochondriaPipeline / AlignAndCall WDL.
 //
 
 include { GATK4_MUTECT2                  as GATK4_MUTECT2_MT                          } from '../../../modules/nf-core/gatk4/mutect2/main'
@@ -77,7 +79,7 @@ workflow CALL_MT_SNVS {
         GATK4_MERGEMUTECTSTATS_MT ( ch_stats_to_merge )
         ch_versions = ch_versions.mix(GATK4_MERGEMUTECTSTATS_MT.out.versions.first())
 
-        // [ meta, vcf, tbi, stats ] of the raw merged calls, reused by both filtering rounds
+        // [ meta, vcf, tbi, stats ] of the raw merged calls, input of the initial filtering
         ch_merged_vcf_stats = GATK4_MERGEVCFS_MT.out.vcf
             .join(GATK4_MERGEVCFS_MT.out.tbi, failOnMismatch: true, failOnDuplicate: true)
             .join(GATK4_MERGEMUTECTSTATS_MT.out.stats, failOnMismatch: true, failOnDuplicate: true)
@@ -132,10 +134,13 @@ workflow CALL_MT_SNVS {
             .map { meta, estimate_file -> [ meta, estimate_file.text.trim() ] }
 
         //
-        // 6. Re-filter the raw merged calls with the contamination estimate + blacklist mask
+        // 6. Re-filter the initially filtered calls (output of step 3, as GATK's FilterContamination
+        //    uses InitialFilter.filtered_vcf) with the merged stats and the contamination estimate,
+        //    then apply the blacklist mask again
         //
         GATK4_FILTERMUTECTCALLS_MT_CONTAMINATION (
-            ch_merged_vcf_stats
+            ch_initial_filtered
+                .join(GATK4_MERGEMUTECTSTATS_MT.out.stats, failOnMismatch: true, failOnDuplicate: true)
                 .join(ch_contamination, failOnMismatch: true, failOnDuplicate: true)
                 .map { meta, vcf, tbi, stats, estimate -> [ meta, vcf, tbi, stats, [], [], [], estimate ] },
             ch_mt_fasta, ch_mt_fai, ch_mt_dict
