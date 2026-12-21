@@ -4,7 +4,7 @@
 // they are computed on the fly (a 16.5 kb contig takes seconds), unless --mt_fasta is given.
 //
 
-include { SAMTOOLS_FAIDX as SAMTOOLS_EXTRACT_MT                                    } from '../../../modules/nf-core/samtools/faidx/main'
+include { EXTRACT_MT_FASTA                                                        } from '../../../modules/local/extract_mt_fasta/main'
 include { SAMTOOLS_FAIDX as SAMTOOLS_FAIDX_MT                                      } from '../../../modules/nf-core/samtools/faidx/main'
 include { PICARD_CREATESEQUENCEDICTIONARY as PICARD_CREATESEQUENCEDICTIONARY_MT   } from '../../../modules/nf-core/picard/createsequencedictionary/main'
 include { GATK4_SHIFTFASTA as GATK4_SHIFTFASTA_MT                                  } from '../../../modules/nf-core/gatk4/shiftfasta/main'
@@ -26,12 +26,13 @@ workflow PREPARE_MT_REFERENCES {
                 .map { fasta -> [ [id: fasta.baseName], fasta ] }
                 .collect()
         } else {
-            SAMTOOLS_EXTRACT_MT ( ch_genome_fasta, ch_genome_fai )
+            // read-only: the genome FASTA is only read, no index is used or created
+            EXTRACT_MT_FASTA ( ch_genome_fasta, params.mito_name )
             // meta.id must equal the FASTA basename so that the .dict created below sits next to it
-            ch_mt_fasta = SAMTOOLS_EXTRACT_MT.out.fa
+            ch_mt_fasta = EXTRACT_MT_FASTA.out.fa
                 .map { _meta, fasta -> [ [id: fasta.baseName], fasta ] }
                 .collect()
-            ch_versions = ch_versions.mix(SAMTOOLS_EXTRACT_MT.out.versions)
+            ch_versions = ch_versions.mix(EXTRACT_MT_FASTA.out.versions)
         }
 
         SAMTOOLS_FAIDX_MT ( ch_mt_fasta, [[:], []] )
