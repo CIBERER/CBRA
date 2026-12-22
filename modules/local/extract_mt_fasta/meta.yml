@@ -1,0 +1,30 @@
+name: "extract_mt_fasta"
+description: Read-only extraction of the mitochondrial contig from the genome FASTA (plain or gzipped). No FASTA index is used or created, so reference folders are never written to.
+keywords:
+  - mitochondria
+  - chrM
+  - fasta
+tools:
+  - "awk":
+      description: Pattern scanning and text processing language
+      homepage: https://www.gnu.org/software/gawk/
+input:
+  - meta:
+      type: map
+      description: Groovy Map with reference information, e.g. [ id:'hg38' ]
+  - fasta:
+      type: file
+      description: Genome FASTA (plain or .gz)
+      pattern: "*.{fa,fasta,fa.gz,fasta.gz}"
+  - mito_name:
+      type: string
+      description: Name of the mitochondrial contig (params.mito_name, e.g. chrM or MT)
+output:
+  - fa:
+      type: file
+      description: FASTA with only the mitochondrial contig
+      pattern: "*_mt.fa"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"

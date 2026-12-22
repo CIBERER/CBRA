@@ -81,6 +81,7 @@ include { SV_CALLING } from '../subworkflows/local/sv_calling'
 include { SV_CALLING_DELLY } from '../subworkflows/local/sv_calling_delly'
 include { GATK_TRIO_VCF } from '../subworkflows/local/gatk_trio_vcf'
 include { CNVS_CALLING } from '../subworkflows/local/cnvs_calling'
+include { MITOCHONDRIAL_VCF } from '../subworkflows/local/mitochondrial_vcf'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -146,7 +147,7 @@ workflow SNVS {
         }
     }
 
-    if (params.mapping || params.variant_calling) {
+    if (params.mapping || params.variant_calling || params.run_mitochondrial) {
         if (params.refdict) { 
             ch_refdict = Channel.fromPath(params.refdict).map{ it -> [ [id:it.baseName], it ] }.collect()
         } else { 
@@ -339,6 +340,27 @@ workflow SNVS {
     }
     
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //  VEP CACHE (shared by SNV annotation and mitochondrial annotation)
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    if (params.annotation || (params.run_mitochondrial && !params.skip_mt_annotation)) {
+        if (params.vep_cache_path) { ch_vep_cache_path = Channel.fromPath(params.vep_cache_path, checkIfExists: true).collect() } else { 
+            // Define your meta_vep
+            def meta_vep = [id: "vep_${params.assembly}", assembly: params.assembly]
+            if (params.refseq_cache) {
+                ch_vep_download = Channel.of([meta_vep, params.assembly, "${params.species}_refseq", params.vep_cache_version])
+            } else {
+                ch_vep_download = Channel.of([meta_vep, params.assembly, params.species, params.vep_cache_version])
+            }
+            ENSEMBLVEP_DOWNLOAD (
+                ch_vep_download
+                )
+            ch_versions = ch_versions.mix(ENSEMBLVEP_DOWNLOAD.out.versions)
+            ch_vep_cache_path = ENSEMBLVEP_DOWNLOAD.out.cache.map{ meta, cache -> [cache] }.collect()
+        }
+    }
+
     if (params.annotation) {
         if (params.variant_calling) {
             vcf_file = final_vcf_file
@@ -372,20 +394,7 @@ workflow SNVS {
         //ch_glowgenes_ranking = params.glowgenes_ranking ? Channel.fromPath(params.glowgenes_ranking, checkIfExists: true).collect() : Channel.value([])
         ch_glowgenes_sgds = params.sgds ? Channel.fromPath(params.glowgenes_sgds, checkIfExists: true).collect() : Channel.value([])
 
-        if (params.vep_cache_path) { ch_vep_cache_path = Channel.fromPath(params.vep_cache_path, checkIfExists: true).collect() } else { 
-            // Define your meta_vep
-            def meta_vep = [id: "vep_${params.assembly}", assembly: params.assembly]
-            if (params.refseq_cache) {
-                ch_vep_download = Channel.of([meta_vep, params.assembly, "${params.species}_refseq", params.vep_cache_version])
-            } else {
-                ch_vep_download = Channel.of([meta_vep, params.assembly, params.species, params.vep_cache_version])
-            }
-            ENSEMBLVEP_DOWNLOAD (
-                ch_vep_download
-                )
-            ch_versions = ch_versions.mix(ENSEMBLVEP_DOWNLOAD.out.versions)
-            ch_vep_cache_path = ENSEMBLVEP_DOWNLOAD.out.cache.map{ meta, cache -> [cache] }.collect()
-        }
+        // VEP cache: resolved once above (shared with the mitochondrial annotation)
 
         ch_vep_cache_version = params.vep_cache_version ? Channel.value(params.vep_cache_version) : Channel.value([])
 
@@ -572,6 +581,34 @@ workflow SNVS {
         ch_versions = ch_versions.mix(DECOMPRESS_MOSDEPTH_QUANTIZED.out.versions)
         }
 
+    }
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //  MITOCHONDRIAL (chrM) SNVs / INDELs
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    if (params.run_mitochondrial) {
+        if (!params.mt_blacklist) {
+            log.warn "run_mitochondrial: no --mt_blacklist given. GATK best practice masks blacklisted chrM sites (Broad blacklist_sites.hg38.chrM.bed); without it those sites are not flagged."
+        }
+        // Get BAMs from mapping or from input samplesheet
+        if (params.mapping) {
+            ch_bam_mt = MAPPING.out.bam
+        } else {
+            ch_bam_mt = INPUT_CHECK.out.bams.map{ meta, bam, bai -> check_bam(meta, bam, bai) }
+        }
+
+        MITOCHONDRIAL_VCF (
+            ch_bam_mt,
+            ch_fasta,
+            ch_fai,
+            ch_refdict,
+            params.mt_fasta,
+            params.mt_blacklist,
+            params.mt_blacklist_index,
+            params.skip_mt_annotation ? Channel.value([]) : ch_vep_cache_path
+        )
+        ch_versions = ch_versions.mix(MITOCHONDRIAL_VCF.out.versions)
     }
 
     // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

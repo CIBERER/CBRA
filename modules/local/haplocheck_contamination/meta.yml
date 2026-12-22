@@ -1,0 +1,33 @@
+name: "haplocheck_contamination"
+description: Turn the raw Haplocheck report into a mtDNA contamination estimate for FilterMutectCalls --contamination-estimate (same rule as PARROT-FJD FILTER_MUTECT_CALLS_CONTAMINATION)
+keywords:
+  - mitochondria
+  - chrM
+  - contamination
+  - haplocheck
+tools:
+  - "haplocheck":
+      description: Detects in-sample contamination in mtDNA or WGS sequencing studies by analyzing the mitochondrial content
+      homepage: https://github.com/genepi/haplocheck
+      licence: ["MIT"]
+input:
+  - meta:
+      type: map
+      description: Groovy Map containing sample information, e.g. [ id:'sample1' ]
+  - haplocheck_raw:
+      type: file
+      description: Raw Haplocheck report (nf-core HAPLOCHECK, --raw)
+      pattern: "*.raw.txt"
+output:
+  - estimate:
+      type: file
+      description: Single number; status YES -> (major level == 0 ? minor level : 1 - major level), otherwise 0
+      pattern: "*.contamination_estimate.txt"
+  - summary:
+      type: file
+      description: TSV with contamination status, major/minor haplogroups, heteroplasmy levels and the estimate
+      pattern: "*.haplocheck_summary.tsv"
+  - versions:
+      type: file
+      description: File containing software versions
+      pattern: "versions.yml"

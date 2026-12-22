@@ -381,6 +381,53 @@
             },
             "fa_icon": "fas fa-align-justify"
         },
+        "mitochondrial_options": {
+            "title": "Mitochondrial variant calling options",
+            "type": "object",
+            "fa_icon": "fas fa-dna",
+            "description": "chrM SNV/indel calling with Mutect2 in mitochondria mode (PARROT-FJD order, nf-core/raredisease structure).",
+            "properties": {
+                "run_mitochondrial": {
+                    "type": "boolean",
+                    "description": "Run mitochondrial (chrM) SNV/indel calling from the mapped or input BAM files.",
+                    "fa_icon": "fas fa-toggle-on"
+                },
+                "mito_name": {
+                    "type": "string",
+                    "default": "chrM",
+                    "description": "Name of the mitochondrial contig in the genome FASTA and BAM files (e.g. 'chrM' or 'MT')."
+                },
+                "mt_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.fn?a(sta)?$",
+                    "description": "Optional chrM-only FASTA. If not given, chrM is extracted from --fasta."
+                },
+                "mt_blacklist": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Optional BED file of blacklisted chrM sites to mask (PARROT uses the Broad blacklist_sites.hg38.chrM.bed)."
+                },
+                "mt_blacklist_index": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "description": "Optional GATK index (.idx) of --mt_blacklist. Built on the fly when not given."
+                },
+                "skip_mt_annotation": {
+                    "type": "boolean",
+                    "description": "With --run_mitochondrial, do not annotate the chrM variants (VEP + report); only the VCF and metrics are produced."
+                },
+                "mt_annotation_dir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder with the chrM annotation databases used by PARROT (polymorphisms.vcf.gz, disease.vcf.gz, GenomeLoci_Mitomap_linearized.bed.gz, mitotip_vep.vcf.gz, gnomAD chrM, MitImpact, t-APOGEE), each with its .tbi. Missing files are skipped."
+                }
+            }
+        },
         "institutional_config_options": {
             "title": "Institutional config options",
             "type": "object",
@@ -605,6 +652,9 @@
         },
         {
             "$ref": "#/$defs/mosdepth_options"
+        },
+        {
+            "$ref": "#/$defs/mitochondrial_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"
