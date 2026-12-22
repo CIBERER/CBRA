@@ -7,6 +7,7 @@ include { PREPARE_MT_REFERENCES } from '../prepare_mt_references/main'
 include { ALIGN_MITOCHONDRIA    } from '../align_mitochondria/main'
 include { CALL_MT_SNVS          } from '../call_mt_snvs/main'
 include { MT_COVERAGE_AT_EVERY_BASE } from '../../../modules/local/mt_coverage_at_every_base/main'
+include { ANNOTATE_MT_SNVS      } from '../annotate_mt_snvs/main'
 
 workflow MITOCHONDRIAL_VCF {
     take:
@@ -17,6 +18,7 @@ workflow MITOCHONDRIAL_VCF {
         val_mt_fasta           // string:  [optional]  params.mt_fasta
         val_mt_blacklist       // string:  [optional]  params.mt_blacklist
         val_mt_blacklist_index // string:  [optional]  params.mt_blacklist_index
+        ch_vep_cache           // channel: [optional]  [ path(cache) ]  VEP cache (empty when params.skip_mt_annotation)
 
     main:
         ch_versions = Channel.empty()
@@ -76,12 +78,26 @@ workflow MITOCHONDRIAL_VCF {
         )
         ch_versions = ch_versions.mix(MT_COVERAGE_AT_EVERY_BASE.out.versions.first())
 
+        // Annotation as PARROT (FORMAT2INFO -> VEP -> report), unless --skip_mt_annotation
+        ch_annotation = Channel.empty()
+        if (!params.skip_mt_annotation) {
+            ANNOTATE_MT_SNVS (
+                CALL_MT_SNVS.out.vcf,
+                PREPARE_MT_REFERENCES.out.mt_fasta,
+                PREPARE_MT_REFERENCES.out.mt_fai,
+                ch_vep_cache
+            )
+            ch_versions = ch_versions.mix(ANNOTATE_MT_SNVS.out.versions)
+            ch_annotation = ANNOTATE_MT_SNVS.out.tsv
+        }
+
     emit:
         vcf             = CALL_MT_SNVS.out.vcf                 // channel: [ val(meta), path(vcf), path(tbi) ]
         mt_bam_bai      = ALIGN_MITOCHONDRIA.out.mt_bam_bai    // channel: [ val(meta), path(bam), path(bai) ]
         wgs_metrics     = ALIGN_MITOCHONDRIA.out.wgs_metrics   // channel: [ val(meta), path(metrics) ]
         theoretical_sensitivity = ALIGN_MITOCHONDRIA.out.theoretical_sensitivity // channel: [ val(meta), path(txt) ]
         per_base_coverage = MT_COVERAGE_AT_EVERY_BASE.out.table // channel: [ val(meta), path(tsv) ]
+        annotation      = ch_annotation                         // channel: [ val(meta), path(tsv) ]
         markdup_metrics = ALIGN_MITOCHONDRIA.out.markdup_metrics // channel: [ val(meta), path(metrics) ]
         haplocheck      = CALL_MT_SNVS.out.haplocheck          // channel: [ val(meta), path(txt) ]
         contamination   = CALL_MT_SNVS.out.contamination       // channel: [ val(meta), path(tsv) ]

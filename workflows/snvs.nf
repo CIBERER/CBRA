@@ -340,6 +340,27 @@ workflow SNVS {
     }
     
 
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //  VEP CACHE (shared by SNV annotation and mitochondrial annotation)
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    if (params.annotation || (params.run_mitochondrial && !params.skip_mt_annotation)) {
+        if (params.vep_cache_path) { ch_vep_cache_path = Channel.fromPath(params.vep_cache_path, checkIfExists: true).collect() } else { 
+            // Define your meta_vep
+            def meta_vep = [id: "vep_${params.assembly}", assembly: params.assembly]
+            if (params.refseq_cache) {
+                ch_vep_download = Channel.of([meta_vep, params.assembly, "${params.species}_refseq", params.vep_cache_version])
+            } else {
+                ch_vep_download = Channel.of([meta_vep, params.assembly, params.species, params.vep_cache_version])
+            }
+            ENSEMBLVEP_DOWNLOAD (
+                ch_vep_download
+                )
+            ch_versions = ch_versions.mix(ENSEMBLVEP_DOWNLOAD.out.versions)
+            ch_vep_cache_path = ENSEMBLVEP_DOWNLOAD.out.cache.map{ meta, cache -> [cache] }.collect()
+        }
+    }
+
     if (params.annotation) {
         if (params.variant_calling) {
             vcf_file = final_vcf_file
@@ -373,20 +394,7 @@ workflow SNVS {
         //ch_glowgenes_ranking = params.glowgenes_ranking ? Channel.fromPath(params.glowgenes_ranking, checkIfExists: true).collect() : Channel.value([])
         ch_glowgenes_sgds = params.sgds ? Channel.fromPath(params.glowgenes_sgds, checkIfExists: true).collect() : Channel.value([])
 
-        if (params.vep_cache_path) { ch_vep_cache_path = Channel.fromPath(params.vep_cache_path, checkIfExists: true).collect() } else { 
-            // Define your meta_vep
-            def meta_vep = [id: "vep_${params.assembly}", assembly: params.assembly]
-            if (params.refseq_cache) {
-                ch_vep_download = Channel.of([meta_vep, params.assembly, "${params.species}_refseq", params.vep_cache_version])
-            } else {
-                ch_vep_download = Channel.of([meta_vep, params.assembly, params.species, params.vep_cache_version])
-            }
-            ENSEMBLVEP_DOWNLOAD (
-                ch_vep_download
-                )
-            ch_versions = ch_versions.mix(ENSEMBLVEP_DOWNLOAD.out.versions)
-            ch_vep_cache_path = ENSEMBLVEP_DOWNLOAD.out.cache.map{ meta, cache -> [cache] }.collect()
-        }
+        // VEP cache: resolved once above (shared with the mitochondrial annotation)
 
         ch_vep_cache_version = params.vep_cache_version ? Channel.value(params.vep_cache_version) : Channel.value([])
 
@@ -597,7 +605,8 @@ workflow SNVS {
             ch_refdict,
             params.mt_fasta,
             params.mt_blacklist,
-            params.mt_blacklist_index
+            params.mt_blacklist_index,
+            params.skip_mt_annotation ? Channel.value([]) : ch_vep_cache_path
         )
         ch_versions = ch_versions.mix(MITOCHONDRIAL_VCF.out.versions)
     }

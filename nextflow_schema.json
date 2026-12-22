@@ -415,6 +415,16 @@
                     "format": "file-path",
                     "exists": true,
                     "description": "Optional GATK index (.idx) of --mt_blacklist. Built on the fly when not given."
+                },
+                "skip_mt_annotation": {
+                    "type": "boolean",
+                    "description": "With --run_mitochondrial, do not annotate the chrM variants (VEP + report); only the VCF and metrics are produced."
+                },
+                "mt_annotation_dir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder with the chrM annotation databases used by PARROT (polymorphisms.vcf.gz, disease.vcf.gz, GenomeLoci_Mitomap_linearized.bed.gz, mitotip_vep.vcf.gz, gnomAD chrM, MitImpact, t-APOGEE), each with its .tbi. Missing files are skipped."
                 }
             }
         },
